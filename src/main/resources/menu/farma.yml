@@ -27,17 +27,16 @@ panels:
       - 42
       - 43
       - 44
-knops-settings:
+menu-settings:
   back:
     name: '&#E73F3F◀ &f&fОбратно'
     material: SPECTRAL_ARROW
     custom-model-data: 0
     slot: 40
-    lore: []
-    action:
+    lore: [ ]
+    left_click_action:
       - '[sound] BLOCK_ENDER_CHEST_CLOSE'
       - '[openmenu] menu'
-item-settings:
   sugar_cane:
     name: '&#E73F3F✦ &fСахарный тростник'
     message-name: сахарного тростника
@@ -61,6 +60,14 @@ item-settings:
     prince-x64: 5760.0
     points-from-the-buyer-x1: 4
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   carrot:
     name: '&#E73F3F✦ &fМорковь'
     message-name: моркови
@@ -84,6 +91,14 @@ item-settings:
     prince-x64: 2560.0
     points-from-the-buyer-x1: 4
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   nether_wart:
     name: '&#E73F3F✦ &fНезерский нарост'
     message-name: незерских наростов
@@ -107,6 +122,14 @@ item-settings:
     prince-x64: 7040.0
     points-from-the-buyer-x1: 1
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   cactus:
     name: '&#E73F3F✦ &fКактус'
     message-name: кактусов
@@ -130,6 +153,14 @@ item-settings:
     prince-x64: 7040.0
     points-from-the-buyer-x1: 3
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   bamboo:
     name: '&#E73F3F✦ &fБамбук'
     message-name: бамбука
@@ -153,6 +184,14 @@ item-settings:
     prince-x64: 4160.0
     points-from-the-buyer-x1: 1
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   chorus_fruit:
     name: '&#E73F3F✦ &fПлод хоруса'
     message-name: плодов хоруса
@@ -176,6 +215,14 @@ item-settings:
     prince-x64: 7040.0
     points-from-the-buyer-x1: 1
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   kelp:
     name: '&#E73F3F✦ &fЛаминария'
     message-name: ламинарии
@@ -199,6 +246,14 @@ item-settings:
     prince-x64: 4800.0
     points-from-the-buyer-x1: 1
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   wheat:
     name: '&#E73F3F✦ &fПшеница'
     message-name: пшеницы
@@ -222,3 +277,11 @@ item-settings:
     prince-x64: 1600.0
     points-from-the-buyer-x1: 4
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'

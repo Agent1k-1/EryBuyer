@@ -34,7 +34,7 @@ menu-settings:
     slot: 40
     material: SPECTRAL_ARROW
     custom-model-data: 0
-    action:
+    left_click_action:
       - '[sound] BLOCK_ENDER_CHEST_CLOSE'
       - '[openmenu] menu'
   2:
@@ -60,11 +60,19 @@ menu-settings:
       - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
     min-custom-item-factor: 1.14
     max-custom-item-factor: 1.41
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
     slot:
       - 20
       - 22
       - 24
-tem-settings:
+item-settings:
   custom-items:
     available-materials:
       DIAMOND:

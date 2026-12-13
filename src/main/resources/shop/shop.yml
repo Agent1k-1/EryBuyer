@@ -42,10 +42,10 @@ items:
     type: TEMP_MONEY_BOOST
     value: 2.0
     duration-minutes: 30
-    actions: []
+    left_click_action: []
   back:
     slot: 40
     material: SPECTRAL_ARROW
     name: '&#E73F3F◀ &f&fОбратно'
-    actions:
+    left_click_action:
       - '[openmenu] menu'

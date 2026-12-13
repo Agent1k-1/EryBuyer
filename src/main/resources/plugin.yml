@@ -1,6 +1,6 @@
 name: EryBuyer
 version: 'v3.1'
-main: com.erydevs.EryBuyer
+main: com.agent1k.core.EryBuyer
 api-version: '1.16'
 folia-supported: true
 author: Agent1k

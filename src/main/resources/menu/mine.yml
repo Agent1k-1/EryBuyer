@@ -27,17 +27,16 @@ panels:
       - 42
       - 43
       - 44
-knops-settings:
+menu-settings:
   back:
     name: '&#E73F3F◀ &f&fОбратно'
     material: SPECTRAL_ARROW
     custom-model-data: 0
     slot: 40
-    lore: []
-    action:
+    lore: [ ]
+    left_click_action:
       - '[sound] BLOCK_ENDER_CHEST_CLOSE'
       - '[openmenu] menu'
-item-settings:
   diamond:
     name: '&#E73F3F✦ &fАлмаз'
     message-name: алмазов
@@ -61,6 +60,14 @@ item-settings:
     prince-x64: 20800.0
     points-from-the-buyer-x1: 15
     tokens-from-the-buyer-x1: 3
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   emerald:
     name: '&#E73F3F✦ &fИзумруд'
     message-name: изумрудов
@@ -84,6 +91,14 @@ item-settings:
     prince-x64: 4160.0
     points-from-the-buyer-x1: 10
     tokens-from-the-buyer-x1: 2
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   gold_ingot:
     name: '&#E73F3F✦ &fЗолотой слиток'
     message-name: золотых слитков
@@ -107,6 +122,14 @@ item-settings:
     prince-x64: 3520.0
     points-from-the-buyer-x1: 2
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   iron_ingot:
     name: '&#E73F3F✦ &fЖелезный слиток'
     message-name: железных слитков
@@ -130,6 +153,14 @@ item-settings:
     prince-x64: 3200.0
     points-from-the-buyer-x1: 11
     tokens-from-the-buyer-x1: 2
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   netherite_ingot:
     name: '&#E73F3F✦ &fНезеритовый слиток'
     message-name: незеритовых слитков
@@ -153,6 +184,14 @@ item-settings:
     prince-x64: 240000.0
     points-from-the-buyer-x1: 20
     tokens-from-the-buyer-x1: 4
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   lapis_lazuli:
     name: '&#E73F3F✦ &fЛазурит'
     message-name: лазурита
@@ -176,6 +215,14 @@ item-settings:
     prince-x64: 1600.0
     points-from-the-buyer-x1: 4
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   coal:
     name: '&#E73F3F✦ &fУголь'
     message-name: угля
@@ -199,6 +246,14 @@ item-settings:
     prince-x64: 960.0
     points-from-the-buyer-x1: 3
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   redstone:
     name: '&#E73F3F✦ &fРедстоун'
     message-name: редстоуна
@@ -222,3 +277,11 @@ item-settings:
     prince-x64: 2240.0
     points-from-the-buyer-x1: 6
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'

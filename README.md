@@ -53,8 +53,8 @@ dependencies {
 API регистрируется в `onEnable()` EryBuyer и снимается при его выключении.
 
 ```java
-import com.erydevs.api.BuyerAPI;
-import com.erydevs.api.EryBuyerAPI;
+import com.agent1k.api.BuyerAPI;
+import com.agent1k.api.EryBuyerAPI;
 
 BuyerAPI api = EryBuyerAPI.getInstance();
 ```
@@ -142,8 +142,8 @@ if (!api.isAutobuyerEnabled(player)) {
 | `getNewLevel()` | Новый уровень |
 
 ```java
-import com.erydevs.api.event.PlayerLevelUpEvent;
-import com.erydevs.api.event.PlayerSellEvent;
+import com.agent1k.api.event.PlayerLevelUpEvent;
+import com.agent1k.api.event.PlayerSellEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -166,13 +166,13 @@ public class BuyerListener implements Listener {
 
 ### 5. Аддоны
 
-Аддон — отдельный jar, который EryBuyer загружает при старте из `plugins/EryBuyer/addons/`. Для сборки нужен полный jar EryBuyer (интерфейс `com.erydevs.addon.Addon`).
+Аддон — отдельный jar, который EryBuyer загружает при старте из `plugins/EryBuyer/addons/`. Для сборки нужен полный jar EryBuyer (интерфейс `com.agent1k.core.addon.Addon`).
 
 **1) Главный класс:**
 
 ```java
-import com.erydevs.EryBuyer;
-import com.erydevs.addon.Addon;
+import com.agent1k.core.EryBuyer;
+import com.agent1k.core.addon.Addon;
 import org.jetbrains.annotations.NotNull;
 
 public class MyAddon implements Addon {
@@ -255,8 +255,8 @@ Via JitPack:
 The API is registered in EryBuyer's `onEnable()` and unregistered when it shuts down.
 
 ```java
-import com.erydevs.api.BuyerAPI;
-import com.erydevs.api.EryBuyerAPI;
+import com.agent1k.api.BuyerAPI;
+import com.agent1k.api.EryBuyerAPI;
 
 BuyerAPI api = EryBuyerAPI.getInstance();
 ```
@@ -324,8 +324,8 @@ Both events are not cancellable and are fired on the main thread.
 | `getNewLevel()` | New level |
 
 ```java
-import com.erydevs.api.event.PlayerLevelUpEvent;
-import com.erydevs.api.event.PlayerSellEvent;
+import com.agent1k.api.event.PlayerLevelUpEvent;
+import com.agent1k.api.event.PlayerSellEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -348,13 +348,13 @@ Register the listener as usual: `getServer().getPluginManager().registerEvents(n
 
 ### 5. Addons
 
-An addon is a separate jar that EryBuyer loads at startup from `plugins/EryBuyer/addons/`. Building one requires the full EryBuyer jar (the `com.erydevs.addon.Addon` interface).
+An addon is a separate jar that EryBuyer loads at startup from `plugins/EryBuyer/addons/`. Building one requires the full EryBuyer jar (the `com.agent1k.core.addon.Addon` interface).
 
 **1) Main class:**
 
 ```java
-import com.erydevs.EryBuyer;
-import com.erydevs.addon.Addon;
+import com.agent1k.core.EryBuyer;
+import com.agent1k.core.addon.Addon;
 import org.jetbrains.annotations.NotNull;
 
 public class MyAddon implements Addon {
@@ -395,3 +395,33 @@ version: 1.0
 **3)** Put the jar into `plugins/EryBuyer/addons/` and restart the server. On success the console prints `Аддон загружен: MyAddon v1.0`.
 
 The addon is loaded through its own class loader whose parent is EryBuyer's, so it can use EryBuyer, Bukkit and EryBuyer's dependency classes (for example Vault). Register event listeners from the addon using the `plugin` instance passed to `onEnable`.
+
+
+### Действия кнопок меню
+
+В `menu-settings` и `item-settings` действия задаются отдельно для каждого клика:
+
+```yaml
+left_click_action:
+  - '[sell] 1'
+right_click_action:
+  - '[sell] 64'
+shift_left_click_action:
+  - '[sell] all'
+shift_right_click_action:
+  - '[sell] all'
+```
+
+`[sell]` принимает положительное целое количество или `all`. Продажа указанного количества требует наличия всех предметов. Цены и награды остаются в параметрах предмета. В меню повышенного спроса действия задаются у шаблона со списком слотов, лимиты продаж сохраняются.
+
+Обычные кнопки используют тот же формат:
+
+```yaml
+left_click_action:
+  - '[sound] BLOCK_ENDER_CHEST_CLOSE'
+  - '[openmenu] menu'
+```
+
+Также поддерживается `middle_click_action`. Каждый тип клика выполняет только свой список; без списка действий клик ничего не делает. Старый ключ `action` больше не поддерживается: в существующих меню его нужно заменить на нужные `*_click_action`, а предметам добавить действия продажи. Обновлённые примеры находятся в `src/main/resources/menu`.
+
+Q по-прежнему переключает автоскупку предмета встроенной логикой, без акшиона в конфигурации.

@@ -26,8 +26,8 @@ panels:
       - 42
       - 43
       - 44
-knops-settings:
-  1:
+menu-settings:
+  info:
     name: '&#E73F3F➥ &fИнформация о вас'
     lore:
       - ''
@@ -37,52 +37,51 @@ knops-settings:
       - '&#E73F3F▌ &fОчки скупщика: &#E73F3F%buyer_points% очков ✣'
     slot: 22
     material: BOOK
-  2:
+  autobuyer:
     name: '&#E73F3F➥ &fАвтоскупщик'
-    lore: []
+    lore: [ ]
     slot: 19
     material: MAGMA_CREAM
-    action:
+    left_click_action:
       - '[openmenu] autobuyer'
-menu-settings:
-  1:
+  Jewels:
     name: '&fДрагоценности'
     lore: []
     slot: 14
     material: DIAMOND
-    action:
+    left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] mine'
-  2:
+  Farming:
     name: '&fФермерство'
     lore: []
     slot: 21
     material: SUGAR_CANE
-    action:
+    left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] farma'
-  3:
+  mobs:
     name: '&fЛут с мобов'
     lore: []
     slot: 31
     material: GUNPOWDER
-    action:
+    left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] mob'
-  4:
+  best:
     name: '&#C73924★ &#D45B27Повышенный спрос &#D9A929★'
     lore: []
     slot: 13
     material: FIRE_CHARGE
-    action:
+    left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] bestmenu'
-  5:
+  shop:
     name: '&#E73F3F◀ &fМагазин'
     lore: []
     slot: 25
     material: EMERALD
-    action:
+    left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] shop'
   food:
@@ -90,6 +89,6 @@ menu-settings:
     material: PUMPKIN
     slot: 23
     lore: []
-    action:
+    left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] food'

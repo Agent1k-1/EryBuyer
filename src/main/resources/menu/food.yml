@@ -27,17 +27,16 @@ panels:
       - 42
       - 43
       - 44
-knops-settings:
+menu-settings:
   back:
     name: '&#E73F3F◀ &f&fОбратно'
     material: SPECTRAL_ARROW
     custom-model-data: 0
     slot: 40
-    lore: []
-    action:
+    lore: [ ]
+    left_click_action:
       - '[sound] BLOCK_ENDER_CHEST_CLOSE'
       - '[openmenu] menu'
-item-settings:
   pumpkin:
     name: '&#E73F3F✦ &fТыква'
     message-name: тыкв
@@ -61,6 +60,14 @@ item-settings:
     prince-x64: 4160.0
     points-from-the-buyer-x1: 5
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   melon:
     name: '&#E73F3F✦ &fАрбуз'
     message-name: арбузов
@@ -84,6 +91,14 @@ item-settings:
     prince-x64: 4160.0
     points-from-the-buyer-x1: 5
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   sweet_berries:
     name: '&#E73F3F✦ &fСладкие ягоды'
     message-name: сладких ягод
@@ -107,6 +122,14 @@ item-settings:
     prince-x64: 1600.0
     points-from-the-buyer-x1: 1
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   potato:
     name: '&#E73F3F✦ &fКартофель'
     message-name: картофеля
@@ -130,6 +153,14 @@ item-settings:
     prince-x64: 1600.0
     points-from-the-buyer-x1: 4
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   beetroot:
     name: '&#E73F3F✦ &fСвёкла'
     message-name: свёклы
@@ -153,6 +184,14 @@ item-settings:
     prince-x64: 2240.0
     points-from-the-buyer-x1: 5
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   cocoa_beans:
     name: '&#E73F3F✦ &fКакао Бобы'
     message-name: какао-бобов
@@ -176,6 +215,14 @@ item-settings:
     prince-x64: 2560.0
     points-from-the-buyer-x1: 3
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   golden_apple:
     name: '&#E73F3F✦ &fЗолотое яблоко'
     message-name: золотых яблок
@@ -199,6 +246,14 @@ item-settings:
     prince-x64: 18880.0
     points-from-the-buyer-x1: 1
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   cake:
     name: '&#E73F3F✦ &fТорт'
     message-name: тортов
@@ -222,3 +277,11 @@ item-settings:
     prince-x64: 9280.0
     points-from-the-buyer-x1: 1
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'

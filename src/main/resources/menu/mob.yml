@@ -27,17 +27,16 @@ panels:
       - 42
       - 43
       - 44
-knops-settings:
+menu-settings:
   back:
     name: '&#E73F3F◀ &f&fОбратно'
     material: SPECTRAL_ARROW
     custom-model-data: 0
     slot: 40
-    lore: []
-    action:
+    lore: [ ]
+    left_click_action:
       - '[sound] BLOCK_ENDER_CHEST_CLOSE'
       - '[openmenu] menu'
-item-settings:
   gunpowder:
     name: '&#E73F3F✦ &fПорох'
     message-name: пороха
@@ -61,6 +60,14 @@ item-settings:
     prince-x64: 9920.0
     points-from-the-buyer-x1: 12
     tokens-from-the-buyer-x1: 2
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   blaze_rod:
     name: '&#E73F3F✦ &fОгненный стержень'
     message-name: огненных стержней
@@ -84,6 +91,14 @@ item-settings:
     prince-x64: 9920.0
     points-from-the-buyer-x1: 8
     tokens-from-the-buyer-x1: 2
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   bone:
     name: '&#E73F3F✦ &fКости'
     message-name: костей
@@ -107,6 +122,14 @@ item-settings:
     prince-x64: 8000.0
     points-from-the-buyer-x1: 4
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   string:
     name: '&#E73F3F✦ &fНить'
     message-name: нитей
@@ -130,6 +153,14 @@ item-settings:
     prince-x64: 8000.0
     points-from-the-buyer-x1: 4
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   magma_cream:
     name: '&#E73F3F✦ &fСгусток магмы'
     message-name: сгустков магмы
@@ -153,6 +184,14 @@ item-settings:
     prince-x64: 8000.0
     points-from-the-buyer-x1: 9
     tokens-from-the-buyer-x1: 2
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   ender_pearl:
     name: '&#E73F3F✦ &fЭндер Пёрл'
     message-name: эндер-пёрлов
@@ -176,6 +215,14 @@ item-settings:
     prince-x64: 8000.0
     points-from-the-buyer-x1: 8
     tokens-from-the-buyer-x1: 2
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   glowstone_dust:
     name: '&#E73F3F✦ &fСветопыль'
     message-name: светопыли
@@ -199,6 +246,14 @@ item-settings:
     prince-x64: 6400.0
     points-from-the-buyer-x1: 5
     tokens-from-the-buyer-x1: 1
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
   fermented_spider_eye:
     name: '&#E73F3F✦ &fМаринованный паучий глаз'
     message-name: маринованных паучьих глаз
@@ -222,3 +277,11 @@ item-settings:
     prince-x64: 11840.0
     points-from-the-buyer-x1: 20
     tokens-from-the-buyer-x1: 4
+    left_click_action:
+      - '[sell] 1'
+    right_click_action:
+      - '[sell] 64'
+    shift_left_click_action:
+      - '[sell] all'
+    shift_right_click_action:
+      - '[sell] all'
