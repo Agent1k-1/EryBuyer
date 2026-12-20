@@ -1,15 +1,15 @@
 package com.agent1k.core.buyer.shop;
 
 import com.agent1k.core.EryBuyer;
+import com.agent1k.core.buyer.shop.manager.ShopManager;
 import com.agent1k.core.config.MessagesConfig;
 import com.agent1k.core.db.Database;
 import com.agent1k.core.buyer.shop.item.ShopItem;
-import com.agent1k.core.buyer.shop.listener.ShopClickListener;
+import com.agent1k.core.buyer.best.manager.BestManager;
 import com.agent1k.core.buyer.shop.type.ShopItemType;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.junit.*;
-import java.lang.reflect.Method;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
 import static org.junit.Assert.*;
@@ -66,22 +66,47 @@ public class BoosterTimerTest {
     }
 
     @Test
-    public void duplicatePurchaseDoesNotChargeOrResetTimer() throws Exception {
+    public void duplicatePurchaseDoesNotChargeOrResetTimer() {
         Player player = mock(Player.class);
         when(player.getUniqueId()).thenReturn(uuid);
         when(database.getTokens(uuid)).thenReturn(1000);
-        ShopClickListener listener = new ShopClickListener(plugin);
-        Method purchase = ShopClickListener.class.getDeclaredMethod("purchase", Player.class, ShopItem.class, org.bukkit.event.inventory.ClickType.class);
-        purchase.setAccessible(true);
-        purchase.invoke(listener, player, item(30), org.bukkit.event.inventory.ClickType.LEFT);
+        assertTrue(shop.purchase(player, item(30)));
         now.addAndGet(60000);
-        purchase.invoke(listener, player, item(30), org.bukkit.event.inventory.ClickType.LEFT);
+        assertFalse(shop.purchase(player, item(30)));
         verify(database, times(1)).addTokens(uuid, -100);
         verify(messages).getMessageErrorBoosterBuy();
         assertEquals("29:00", com.agent1k.core.papi.PlaceholderAPIHook.boosterTimer(plugin, uuid));
         now.addAndGet(29 * 60000L);
-        purchase.invoke(listener, player, item(30), org.bukkit.event.inventory.ClickType.LEFT);
+        assertTrue(shop.purchase(player, item(30)));
         verify(database, times(2)).addTokens(uuid, -100);
         assertEquals("30:00", com.agent1k.core.papi.PlaceholderAPIHook.boosterTimer(plugin, uuid));
+    }
+
+    @Test
+    public void insufficientTokensDoNotActivateBooster() {
+        Player player = mock(Player.class);
+        when(player.getUniqueId()).thenReturn(uuid);
+        when(database.getTokens(uuid)).thenReturn(99);
+
+        assertFalse(shop.purchase(player, item(30)));
+        verify(database, never()).addTokens(any(), anyInt());
+        verify(messages).getMessageNoTokens();
+        assertNull(shop.getPurchasedBoosterName(uuid));
+    }
+
+    @Test
+    public void rotationPurchaseChargesOnceAndUpdatesDemand() {
+        Player player = mock(Player.class);
+        when(player.getUniqueId()).thenReturn(uuid);
+        when(database.getTokens(uuid)).thenReturn(100);
+        BestManager best = mock(BestManager.class);
+        when(plugin.getBestManager()).thenReturn(best);
+        ShopItem rotation = new ShopItem("rotation", 22, Material.CLOCK, "Rotation", Collections.emptyList(),
+                100, ShopItemType.RESET_BEST_ROTATION, 0, 0, Collections.emptyMap());
+
+        assertTrue(shop.purchase(player, rotation));
+        verify(database).addTokens(uuid, -100);
+        verify(best).rotate();
+        assertNull(shop.getPurchasedBoosterName(uuid));
     }
 }

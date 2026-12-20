@@ -35,6 +35,7 @@ C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\db\type\DatabaseType.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\utils\update\UpdateChecker.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\action\Action.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\gui\button\ButtonConfig.java
+C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\action\impl\BuyAction.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\db\mysql\repository\AutoBuyerSettingsRepository.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\utils\inventory\InventoryUtils.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\addon\AddonDescription.java

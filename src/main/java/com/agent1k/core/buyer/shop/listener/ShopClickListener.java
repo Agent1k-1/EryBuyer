@@ -4,12 +4,12 @@ import com.agent1k.core.EryBuyer;
 import com.agent1k.core.action.ActionType;
 import com.agent1k.core.buyer.shop.file.ShopFile;
 import com.agent1k.core.buyer.shop.item.ShopItem;
-import com.agent1k.core.buyer.shop.type.ShopItemType;
+import com.agent1k.core.gui.click.ClickActions;
+import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.jetbrains.annotations.NotNull;
@@ -46,9 +46,14 @@ public class ShopClickListener implements Listener {
         ShopItem item = findBySlot(shop, slot);
         if (item == null) return;
 
-        if (com.agent1k.core.gui.click.ClickActions.getKey(e.getClick()) == null) return;
-        if (e.getClick() == ClickType.MIDDLE && item.getClickActions(e.getClick()).isEmpty()) return;
-        purchase(player, item, e.getClick());
+        if (ClickActions.getKey(e.getClick()) == null) return;
+        List<String> actions = item.getClickActions(e.getClick());
+        if (actions.isEmpty()) return;
+        plugin.getScheduler().runForPlayer(player, () -> {
+            if (plugin.getShopGUI().getOpenInventory(player) != tracked
+                    || player.getOpenInventory().getTopInventory() != tracked) return;
+            ActionType.dispatchAll(plugin, player, actions);
+        });
     }
 
     @EventHandler
@@ -77,43 +82,4 @@ public class ShopClickListener implements Listener {
         return null;
     }
 
-    private void purchase(@NotNull Player player, @NotNull ShopItem item, @NotNull ClickType click) {
-        if (item.getType() == null && item.getPrice() == 0) {
-            plugin.getScheduler().runForPlayer(player, () -> ActionType.dispatchAll(plugin, player, item.getClickActions(click)));
-            return;
-        }
-        boolean temporaryBooster = item.getType() == ShopItemType.TEMP_MONEY_BOOST || item.getType() == ShopItemType.TEMP_POINTS_BOOST;
-        if (temporaryBooster && plugin.getShopManager().hasPurchasedBooster(player.getUniqueId(), item.getId())) {
-            java.util.List<String> messages = plugin.getMessagesConfig().getMessageErrorBoosterBuy().stream()
-                    .map(line -> com.agent1k.core.papi.Placeholders.apply(line, player))
-                    .collect(java.util.stream.Collectors.toList());
-            ActionType.dispatchAll(plugin, player, messages);
-            return;
-        }
-        if (!plugin.getShopManager().hasTokens(player.getUniqueId(), item.getPrice())) {
-            ActionType.dispatchAll(plugin, player, plugin.getMessagesConfig().getMessageNoTokens());
-            return;
-        }
-
-        plugin.getShopManager().takeTokens(player.getUniqueId(), item.getPrice());
-        applyEffect(player, item);
-        if (temporaryBooster) {
-            plugin.getShopManager().rememberPurchasedBooster(player.getUniqueId(), item);
-            java.util.List<String> messages = plugin.getMessagesConfig().getMessageBoosterBuy().stream()
-                    .map(line -> com.agent1k.core.papi.Placeholders.apply(line, player))
-                    .collect(java.util.stream.Collectors.toList());
-            ActionType.dispatchAll(plugin, player, messages);
-        }
-        ActionType.dispatchAll(plugin, player, item.getClickActions(click));
-    }
-
-    private void applyEffect(@NotNull Player player, @NotNull ShopItem item) {
-        if (item.getType() == null) return;
-
-        if (item.getType() == ShopItemType.RESET_BEST_ROTATION) {
-            if (plugin.getBestManager() != null) {
-                plugin.getBestManager().rotate();
-            }
-        }
-    }
 }

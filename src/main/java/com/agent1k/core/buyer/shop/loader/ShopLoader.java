@@ -30,7 +30,7 @@ public class ShopLoader {
         if (name == null) return null;
 
         Map<String, ShopItem> items = new LinkedHashMap<>();
-        ConfigurationSection itemsSection = cfg.getConfigurationSection("items");
+        ConfigurationSection itemsSection = cfg.getConfigurationSection("menu-settings");
         if (itemsSection != null) {
             for (String key : itemsSection.getKeys(false)) {
                 ShopItem item = loadItem(key, itemsSection, key);

@@ -80,6 +80,7 @@ com\agent1k\core\buyer\best\config\BestConfig.class
 com\agent1k\api\BuyerAPI.class
 com\agent1k\core\listeners\PlayerQuitListener.class
 com\agent1k\core\action\impl\OpenMenuAction.class
+com\agent1k\core\action\impl\BuyAction.class
 com\agent1k\core\buyer\category\progress\level\CategoryLevel.class
 com\agent1k\core\gui\button\ButtonLoader.class
 com\agent1k\core\gui\service\MenuLoaderService.class

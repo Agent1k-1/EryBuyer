@@ -1,16 +1,22 @@
-package com.agent1k.core.buyer.shop;
+package com.agent1k.core.buyer.shop.manager;
 
 import com.agent1k.core.EryBuyer;
+import com.agent1k.core.action.ActionType;
 import com.agent1k.core.buyer.shop.item.ShopItem;
 import com.agent1k.core.buyer.shop.file.ShopFile;
 import com.agent1k.core.buyer.shop.loader.ShopLoader;
+import com.agent1k.core.buyer.shop.type.ShopItemType;
+import com.agent1k.core.papi.Placeholders;
+import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class ShopManager {
 
@@ -73,6 +79,37 @@ public class ShopManager {
     @Nullable
     public String getFirstShopPath() {
         return shops.isEmpty() ? null : shops.keySet().iterator().next();
+    }
+
+    public boolean purchase(@NotNull Player player, @NotNull ShopItem item) {
+        if (item.getPrice() < 0) return false;
+        UUID uuid = player.getUniqueId();
+        boolean temporaryBooster = item.getType() == ShopItemType.TEMP_MONEY_BOOST
+                || item.getType() == ShopItemType.TEMP_POINTS_BOOST;
+        if (temporaryBooster && hasPurchasedBooster(uuid, item.getId())) {
+            sendMessages(player, plugin.getMessagesConfig().getMessageErrorBoosterBuy());
+            return false;
+        }
+        if (!hasTokens(uuid, item.getPrice())) {
+            ActionType.dispatchAll(plugin, player, plugin.getMessagesConfig().getMessageNoTokens());
+            return false;
+        }
+
+        takeTokens(uuid, item.getPrice());
+        if (item.getType() == ShopItemType.RESET_BEST_ROTATION && plugin.getBestManager() != null) {
+            plugin.getBestManager().rotate();
+        }
+        if (temporaryBooster) {
+            rememberPurchasedBooster(uuid, item);
+            sendMessages(player, plugin.getMessagesConfig().getMessageBoosterBuy());
+        }
+        return true;
+    }
+
+    private void sendMessages(Player player, List<String> lines) {
+        ActionType.dispatchAll(plugin, player, lines.stream()
+                .map(line -> Placeholders.apply(line, player))
+                .collect(Collectors.toList()));
     }
 
     public void rememberPurchasedBooster(UUID uuid, ShopItem item) {

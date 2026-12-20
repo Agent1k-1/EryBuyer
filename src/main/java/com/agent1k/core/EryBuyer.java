@@ -30,7 +30,7 @@ import com.agent1k.core.listeners.InventoryListener;
 import com.agent1k.core.listeners.PlayerQuitListener;
 import com.agent1k.core.papi.PlaceholderAPIHook;
 import com.agent1k.core.buyer.shop.ShopGUI;
-import com.agent1k.core.buyer.shop.ShopManager;
+import com.agent1k.core.buyer.shop.manager.ShopManager;
 import com.agent1k.core.utils.update.UpdateChecker;
 import com.agent1k.core.buyer.shop.listener.ShopClickListener;
 import org.bukkit.Bukkit;

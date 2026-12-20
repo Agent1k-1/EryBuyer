@@ -5,7 +5,7 @@ import com.agent1k.core.buyer.autobuyer.AutoBuyerManager;
 import com.agent1k.core.buyer.autobuyer.AutoBuyerSettingsManager;
 import com.agent1k.core.buyer.best.item.BestItem;
 import com.agent1k.core.buyer.category.manager.CategoryManager;
-import com.agent1k.core.buyer.shop.ShopManager;
+import com.agent1k.core.buyer.shop.manager.ShopManager;
 import com.agent1k.core.config.Configs;
 import com.agent1k.core.config.MessagesConfig;
 import com.agent1k.core.db.Database;

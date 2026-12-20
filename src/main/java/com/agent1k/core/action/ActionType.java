@@ -12,6 +12,7 @@ public enum ActionType {
     AUTOBUYERITEMS("[autobuyeritems]", new AutoBuyerItemsAction()),
     TOGGLEAUTOBUYER("[toggleautobuyer]", new ToggleAutoBuyerAction()),
     SELL("[sell]", new SellAction()),
+    BUY("[buy]", new BuyAction()),
     CLOSE("[close]", new CloseAction()),
     COMMAND("[command]", new CommandAction()),
     OPENMENU("[openmenu]", new OpenMenuAction()),

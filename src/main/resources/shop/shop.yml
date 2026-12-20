@@ -26,7 +26,7 @@ panels:
       - 42
       - 43
       - 44
-items:
+menu-settings:
   temp-money-x2:
     slot: 22
     material: DIAMOND
@@ -42,10 +42,11 @@ items:
     type: TEMP_MONEY_BOOST
     value: 2.0
     duration-minutes: 30
-    left_click_action: []
+    left_click_action:
+      - '[buy] temp-money-x2'
   back:
     slot: 40
     material: SPECTRAL_ARROW
-    name: '&#E73F3F◀ &f&fОбратно'
+    name: '&#E73F3F◀ &fОбратно'
     left_click_action:
       - '[openmenu] menu'
