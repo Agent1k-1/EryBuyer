@@ -1,4 +1,7 @@
 message:
+  category-level-up:
+    - '[message] &#E73F3F✦ &fКатегория &#FF6B6B%buyer_category_name% &fдостигла уровня &#FF6B6B%buyer_category_level%&f!'
+    - '[message] &#E73F3F✦ &fВаш множитель: &#FF6B6Bx%buyer_category_multiplier%&f.'
   error-no-item:
     - '[message] &#E73F3F✦ &fУ вас недостаточно &#FF6B6B%item_name% &fдля продажи!'
   successfully-buyer:
@@ -9,13 +12,8 @@ message:
     - '[message] &#E73F3F✦ &fАвтоскупщик: %autobuyer_status%'
   error-permission:
     - '[message] &#E73F3F✦ &fУ вас &#FF6B6Bнедостаточно прав &fдля этого действия.'
-  new-booster:
-    - '[message] &#E73F3F✦ &fВы достигли &#FF6B6Bнового уровня скупщика&f!'
-    - '[message] &#E73F3F✦ &fТеперь вам доступен бустер &#FF6B6B×%buyer_new_booster%&f.'
-  less-than-64-items:
-    - '[message] &#E73F3F✦ &fНельзя продать &#FF6B6B64 предмета&f: до лимита осталось &#FF6B6Bменьше 64 штук&f.'
   limit-completed:
-    - '[message] &#E73F3F✦ &fВы достигли &#FF6B6Bлимита продажи &fэтого предмета.'
+    - '[message] &#E73F3F✦ &fОбщий лимит &#FF6B6Bэтого предмета &fисчерпан. Дождитесь обновления спроса.'
   update-best-item:
     - '[message] &#E73F3F✦ &fПредметы &#FF6B6Bповышенного спроса &fобновлены.'
   admin-buyer:

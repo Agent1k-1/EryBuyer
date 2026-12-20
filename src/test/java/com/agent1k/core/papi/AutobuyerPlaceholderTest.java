@@ -3,7 +3,9 @@ package com.agent1k.core.papi;
 import com.agent1k.core.EryBuyer;
 import com.agent1k.core.buyer.autobuyer.AutoBuyerManager;
 import com.agent1k.core.buyer.autobuyer.AutoBuyerSettingsManager;
-import com.agent1k.core.buyer.best.BestItem;
+import com.agent1k.core.buyer.best.item.BestItem;
+import com.agent1k.core.buyer.category.manager.CategoryManager;
+import com.agent1k.core.buyer.shop.ShopManager;
 import com.agent1k.core.config.Configs;
 import com.agent1k.core.config.MessagesConfig;
 import com.agent1k.core.db.Database;
@@ -32,12 +34,15 @@ public class AutobuyerPlaceholderTest {
     private EryBuyer plugin;
     private Database database;
     private MessagesConfig messages;
+    private CategoryManager categories;
 
     @Before
     public void setup() throws Exception {
         plugin = mock(EryBuyer.class);
         database = mock(Database.class);
         when(plugin.getDataBase()).thenReturn(database);
+        categories = mock(CategoryManager.class);
+        when(plugin.getCategoryManager()).thenReturn(categories);
         when(database.loadAutoBuyerSettings(any())).thenReturn(Collections.emptyMap());
         Configs configs = mock(Configs.class);
         when(plugin.getConfigManager()).thenReturn(configs);
@@ -97,23 +102,36 @@ public class AutobuyerPlaceholderTest {
     @Test
     public void textWithoutPlaceholderRemainsUnchanged() {
         assertEquals("Price", Placeholders.apply("Price", player, entry, 1));
-    }
-    @Test
-    public void boosterStatusWorksWithoutPlaceholderAPI() {
-        com.agent1k.core.buyer.boosters.PlayerBooster booster = new com.agent1k.core.buyer.boosters.PlayerBooster(player.getUniqueId(), 0, 123);
-        when(database.getPlayerData(player.getUniqueId())).thenReturn(booster);
-        assertTrue(Placeholders.apply("%buyer_booster_status%", player).contains("Нет бустера"));
-        booster.setCurrentLevel(3);
-        assertTrue(Placeholders.apply("%buyer_booster_status%", player).contains("3 ур."));
-        assertEquals("123", Placeholders.apply("%buyer_points%", player));
+        verifyNoInteractions(plugin.getAutoBuyerManager());
+        verify(messages, never()).getPlaceholderDisableAutobuyer();
     }
 
     @Test
-    public void boosterStatusIsAvailableThroughExpansion() {
-        UUID uuid = player.getUniqueId();
-        com.agent1k.core.buyer.boosters.PlayerBooster booster = new com.agent1k.core.buyer.boosters.PlayerBooster(uuid, 2, 0);
-        when(database.getPlayerData(uuid)).thenReturn(booster);
-        assertTrue(new PlaceholderAPIHook(plugin).onPlaceholderRequest(player, "booster_status").contains("2 ур."));
+    public void pricePlaceholdersKeepFormattingWithoutReadingAutobuyerStatus() {
+        Locale previous = Locale.getDefault();
+        try {
+            Locale.setDefault(Locale.US);
+            assertEquals("1.00 / 64.00 / 12.50 / 3", Placeholders.apply(
+                    "%prince-x1% / %prince-x64% / %prince% / %item_sell%", player, entry, 3, 12.5));
+            verifyNoInteractions(plugin.getAutoBuyerManager());
+            verify(messages, never()).getPlaceholderDisableAutobuyer();
+        } finally {
+            Locale.setDefault(previous);
+        }
+    }
+    @Test
+    public void buyerPlaceholdersRemainUnresolvedWithoutPlaceholderAPI() {
+        assertEquals("%buyer_booster_status%", Placeholders.apply("%buyer_booster_status%", player));
+        assertEquals("%buyer_total_points%", Placeholders.apply("%buyer_total_points%", player));
+        verifyNoInteractions(categories);
+    }
+
+    @Test
+    public void temporaryBoosterStatusIsAvailableThroughExpansion() {
+        when(categories.getTotalPoints(player.getUniqueId())).thenReturn(123L);
+        PlaceholderAPIHook expansion = new PlaceholderAPIHook(plugin);
+        assertTrue(expansion.onPlaceholderRequest(player, "booster_status").contains("Нет временного бустера"));
+        assertEquals("123", expansion.onPlaceholderRequest(player, "total_points"));
     }
 
     @Test
@@ -125,12 +143,12 @@ public class AutobuyerPlaceholderTest {
     }
 
     @Test
-    public void timerResolvesThroughInternalAndExpansionPaths() {
-        com.agent1k.core.shop.ShopManager shop = mock(com.agent1k.core.shop.ShopManager.class);
+    public void timerRequiresPlaceholderAPIButExpansionProvidesValue() {
+        ShopManager shop = mock(ShopManager.class);
         when(plugin.getShopManager()).thenReturn(shop);
         UUID uuid = player.getUniqueId();
         when(shop.getRemainingBoosterSeconds(uuid)).thenReturn(123L);
-        assertEquals("02:03", Placeholders.apply("%buyer_booster_timer%", player));
+        assertEquals("%buyer_booster_timer%", Placeholders.apply("%buyer_booster_timer%", player));
         assertEquals("02:03", new PlaceholderAPIHook(plugin).onPlaceholderRequest(player, "booster_timer"));
     }
 

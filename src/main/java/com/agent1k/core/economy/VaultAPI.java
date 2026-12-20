@@ -1,6 +1,6 @@
 package com.agent1k.core.economy;
 
-import net.md_5.bungee.api.ChatColor;
+import com.agent1k.core.utils.HexUtils;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -35,9 +35,9 @@ public class VaultAPI {
     @NotNull
     public String getStatus() {
         if (enabled) {
-            return ChatColor.WHITE + "Vault: " + ChatColor.GREEN + "подключен";
+            return HexUtils.colorize("&fVault: &aподключен");
         } else {
-            return ChatColor.WHITE + "Vault: " + ChatColor.RED + "не удалось подключить";
+            return HexUtils.colorize("&fVault: &cне удалось подключить");
         }
     }
 

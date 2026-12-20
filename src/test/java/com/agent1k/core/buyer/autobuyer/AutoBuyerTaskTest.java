@@ -4,6 +4,7 @@ import com.agent1k.core.EryBuyer;
 import com.agent1k.core.buyer.autobuyer.task.AutoBuyerTask;
 import com.agent1k.core.config.Configs;
 import com.agent1k.core.folia.Scheduler;
+import com.agent1k.core.folia.task.SchedulerTask;
 import com.agent1k.core.gui.BuyerGUI;
 import com.agent1k.core.gui.entry.Entry;
 import org.bukkit.Material;
@@ -48,7 +49,7 @@ public class AutoBuyerTaskTest {
         when(plugin.getScheduler()).thenReturn(scheduler);
         when(scheduler.runGlobalTimer(any(), anyLong(), anyLong())).thenAnswer(invocation -> {
             tick.set(invocation.getArgument(0));
-            return (com.agent1k.core.folia.SchedulerTask) () -> {};
+            return (SchedulerTask) () -> {};
         });
         doAnswer(invocation -> {
             ((Runnable) invocation.getArgument(1)).run();

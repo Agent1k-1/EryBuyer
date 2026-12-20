@@ -30,9 +30,9 @@ public class ReloadCMD implements subcommand {
     public void execute(@NotNull Player player, @NotNull String[] args) {
         plugin.getConfigManager().reloadConfig();
         plugin.getMessagesConfig().reloadMessages();
-        plugin.getBoosterManager().reload();
         plugin.getBestManager().reload();
         plugin.getBuyerGUI().reloadMenus();
+        plugin.getCategoryManager().reload();
         plugin.getAutoBuyerManager().reload();
         plugin.getShopManager().reload();
 

@@ -11,6 +11,7 @@ public enum ActionType {
 
     AUTOBUYERITEMS("[autobuyeritems]", new AutoBuyerItemsAction()),
     TOGGLEAUTOBUYER("[toggleautobuyer]", new ToggleAutoBuyerAction()),
+    SELL("[sell]", new SellAction()),
     CLOSE("[close]", new CloseAction()),
     COMMAND("[command]", new CommandAction()),
     OPENMENU("[openmenu]", new OpenMenuAction()),
@@ -26,6 +27,11 @@ public enum ActionType {
     }
 
     public static void dispatch(@NotNull EryBuyer plugin, @NotNull Player player, @Nullable String actionLine) {
+        dispatch(plugin, player, actionLine, null, -1);
+    }
+
+    public static void dispatch(@NotNull EryBuyer plugin, @NotNull Player player, @Nullable String actionLine,
+                                @Nullable String menuId, int slot) {
         if (actionLine == null) return;
         String line = actionLine.trim();
         if (line.isEmpty()) {
@@ -36,7 +42,7 @@ public enum ActionType {
         String lower = line.toLowerCase();
         for (ActionType type : values()) {
             if (lower.startsWith(type.prefix)) {
-                type.action.execute(line, plugin, player);
+                type.action.execute(line, plugin, player, menuId, slot);
                 return;
             }
         }
@@ -46,6 +52,13 @@ public enum ActionType {
         if (actions == null) return;
         for (String raw : actions) {
             dispatch(plugin, player, raw);
+        }
+    }
+    public static void dispatchAll(@NotNull EryBuyer plugin, @NotNull Player player,
+                                   @Nullable List<String> actions, @Nullable String menuId, int slot) {
+        if (actions == null) return;
+        for (String raw : actions) {
+            dispatch(plugin, player, raw, menuId, slot);
         }
     }
 }

@@ -1,163 +1,198 @@
 package com.agent1k.core.papi;
 
 import com.agent1k.core.EryBuyer;
-import com.agent1k.core.buyer.best.BestItem;
-import com.agent1k.core.buyer.boosters.BoosterManager;
-import com.agent1k.core.buyer.boosters.PlayerBooster;
+import com.agent1k.core.papi.Placeholders.Context;
+import com.agent1k.core.buyer.best.item.BestItem;
+import com.agent1k.core.buyer.category.definition.CategoryDefinition;
+import com.agent1k.core.buyer.category.progress.level.CategoryLevel;
+import com.agent1k.core.buyer.category.manager.CategoryManager;
+import com.agent1k.core.utils.HexUtils;
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import me.clip.placeholderapi.PlaceholderAPI;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-
-public class PlaceholderAPIHook extends PlaceholderExpansion {
-
-    private static final String BEST_PREFIX = "best_";
-    private static final String TOP_PREFIX = "points_player_";
+public final class PlaceholderAPIHook extends PlaceholderExpansion {
     private static final String EMPTY_TOP = "--- ---";
-
+    private static final ThreadLocal<Context> CONTEXT = new ThreadLocal<>();
     private final EryBuyer plugin;
 
-    public PlaceholderAPIHook(@NotNull EryBuyer plugin) {
+    public PlaceholderAPIHook(EryBuyer plugin) {
         this.plugin = plugin;
     }
 
     @Override
-    public @NotNull String getIdentifier() {
-        return "buyer";
-    }
+    public @NotNull String getIdentifier() { return "buyer"; }
 
     @Override
-    public @NotNull String getAuthor() {
-        return "Agent1k";
-    }
+    public @NotNull String getAuthor() {return "Agentk"; }
 
     @Override
-    public @NotNull String getVersion() {
-        return "v3";
+    public @NotNull String getVersion() { return plugin.getDescription().getVersion(); }
+
+    @Override
+    public boolean persist() { return true; }
+
+    public static String apply(Player player, String text, Context context) {
+        Context previous = CONTEXT.get();
+        if (context == null) CONTEXT.remove(); else CONTEXT.set(context);
+        try {
+            return PlaceholderAPI.setPlaceholders(player, text);
+        } finally {
+            if (previous == null) CONTEXT.remove(); else CONTEXT.set(previous);
+        }
     }
 
     @Override
     public String onPlaceholderRequest(Player player, @NotNull String params) {
         if (player == null) return null;
-
-        if (params.startsWith(BEST_PREFIX)) {
-            return handleBestPlaceholder(player, params.substring(BEST_PREFIX.length()));
-        }
-
-        if (params.startsWith(TOP_PREFIX)) {
+        Context context = CONTEXT.get();
+        if (params.startsWith("category_")) return category(player, params.substring(9), context);
+        if (params.startsWith("best_")) return best(params.substring(5));
+        if (params.startsWith("points_player_")) {
             try {
-                return getTopPointsByPosition(Integer.parseInt(params.substring(TOP_PREFIX.length())));
-            } catch (NumberFormatException e) {
+                return top(Integer.parseInt(params.substring(14)));
+            } catch (NumberFormatException ignored) {
                 return EMPTY_TOP;
             }
         }
-
-        BoosterManager boosterManager = plugin.getBoosterManager();
-        PlayerBooster booster = plugin.getDataBase().getPlayerData(player.getUniqueId());
-
         switch (params) {
-            case "autobuyer_status":
-                return plugin.getAutoBuyerManager().isAutobuyerEnabled(player) ?
-                        plugin.getMessagesConfig().getPlaceholderEnableAutobuyer() :
-                        plugin.getMessagesConfig().getPlaceholderDisableAutobuyer();
-            case "booster_status":
-                return Placeholders.getBoosterStatus(plugin, player, booster);
-            case "booster_timer":
-                return Placeholders.getBoosterTimer(plugin, player.getUniqueId());
-            case "booster_name":
-                return Placeholders.apply("%buyer_booster_name%", player);
-            case "booster_lvl":
-                return String.valueOf(booster.getCurrentLevel());
-            case "booster_max_lvl":
-                return String.valueOf(boosterManager.getConfig().getMaxLevel());
-            case "factor":
-                return BoosterManager.formatMultiplier(boosterManager.getMoneyMultiplier(booster));
-            case "booster_multiplier":
-                return BoosterManager.formatMultiplier(boosterManager.getBoosterMultiplier(booster));
-            case "points":
-                return String.valueOf(booster.getTotalPoints());
-            case "tokens":
-                return String.valueOf(plugin.getDataBase().getTokens(player.getUniqueId()));
-            case "points_next_lvl":
-                if (boosterManager.isMaxLevel(booster)) return String.valueOf(booster.getTotalPoints());
-                return String.valueOf(boosterManager.getPointsRequiredForNext(booster));
-            case "points_remaining":
-                if (boosterManager.isMaxLevel(booster)) return "0";
-                return String.valueOf(Math.max(0L, boosterManager.getPointsRequiredForNext(booster) - booster.getTotalPoints()));
-            case "update_bestitem":
-                return plugin.getBestManager() != null
-                        ? formatDuration(plugin.getBestManager().getSecondsUntilNextRotation())
-                        : "00:00:00";
-            default:
-                return null;
+            case "total_points": return String.valueOf(plugin.getCategoryManager().getTotalPoints(player.getUniqueId()));
+            case "tokens": return String.valueOf(plugin.getDataBase().getTokens(player.getUniqueId()));
+            case "token_amount": return context == null || context.tokenAmount() == null ? null : String.valueOf(context.tokenAmount());
+            case "autobuyer_status": return plugin.getAutoBuyerManager().isAutobuyerEnabled(player)
+                    ? plugin.getMessagesConfig().getPlaceholderEnableAutobuyer()
+                    : plugin.getMessagesConfig().getPlaceholderDisableAutobuyer();
+            case "booster_name": return boosterName(player);
+            case "booster_status": return boosterStatus(plugin, player);
+            case "booster_timer": return boosterTimer(plugin, player.getUniqueId());
+            case "update_bestitem": return duration(plugin.getBestManager() == null ? 0 : plugin.getBestManager().getSecondsUntilNextRotation());
+            case "limit_max":
+            case "limit_now":
+            case "limit_remaining": return limit(params, context);
+            default: return null;
         }
     }
 
-    @NotNull
-    private static String formatDuration(long totalSeconds) {
-        if (totalSeconds < 0) totalSeconds = 0;
-        return String.format("%02d:%02d:%02d", totalSeconds / 3600, (totalSeconds % 3600) / 60, totalSeconds % 60);
-    }
-
-    @NotNull
-    private String getTopPointsByPosition(int position) {
-        if (position <= 0) return EMPTY_TOP;
-
-        List<Map.Entry<String, Long>> top = plugin.getDataBase().getTopPoints();
-        if (top == null || top.size() < position) return EMPTY_TOP;
-
-        Map.Entry<String, Long> entry = top.get(position - 1);
-        String playerName = entry.getKey();
-        try {
-            OfflinePlayer off = Bukkit.getOfflinePlayer(UUID.fromString(entry.getKey()));
-            if (off.getName() != null && !off.getName().isEmpty()) {
-                playerName = off.getName();
+    private String category(Player player, String key, Context context) {
+        CategoryManager manager = plugin.getCategoryManager();
+        String id = context == null ? null : context.categoryId();
+        if (id == null && context != null && context.item() != null) id = manager.getResolver().forMaterial(context.item().getMaterial());
+        if (id == null) id = manager.getResolver().forPlayer(player);
+        if (!categoryKey(key)) {
+            for (int separator = key.lastIndexOf('_'); separator > 0; separator = key.lastIndexOf('_', separator - 1)) {
+                String candidate = key.substring(0, separator);
+                String field = key.substring(separator + 1);
+                if (manager.getCategory(candidate) != null && categoryKey(field)) {
+                    id = candidate;
+                    key = field;
+                    break;
+                }
             }
-        } catch (IllegalArgumentException ignored) {
+            if (!categoryKey(key)) return null;
         }
-        return playerName + " " + entry.getValue();
+        CategoryDefinition category = manager.getCategory(id);
+        if (category == null) {
+            switch (key) {
+                case "name": return "";
+                case "multiplier": return "1";
+                case "progress": return "0%";
+                default: return "0";
+            }
+        }
+        if (key.equals("name")) return category.getName();
+        if (key.equals("max_level")) return String.valueOf(category.getMaxLevel());
+        long points = manager.getPoints(player.getUniqueId(), id);
+        switch (key) {
+            case "level": return String.valueOf(category.getLevel(points).getLevel());
+            case "points": return String.valueOf(points);
+            case "multiplier": return BigDecimal.valueOf(category.getLevel(points).getMultiplier()).stripTrailingZeros().toPlainString();
+            case "points_remaining": return String.valueOf(category.getRemaining(points));
+            case "next_points":
+                CategoryLevel next = category.getNextLevel(points);
+                return String.valueOf(next == null ? points : next.getPoints());
+            case "progress": return category.getProgress(points) + "%";
+            default: return null;
+        }
     }
 
-    @Nullable
-    private String handleBestPlaceholder(@NotNull Player player, @NotNull String key) {
-        if (plugin.getBestManager() == null) return "0";
+    private static boolean categoryKey(String key) {
+        switch (key) {
+            case "name": case "level": case "max_level": case "points":
+            case "multiplier": case "points_remaining": case "next_points": case "progress": return true;
+            default: return false;
+        }
+    }
 
-        int idx = key.lastIndexOf('_');
-        if (idx <= 0 || idx >= key.length() - 1) return null;
+    private String boosterName(Player player) {
+        String name = plugin.getShopManager() == null ? null : plugin.getShopManager().getPurchasedBoosterName(player.getUniqueId());
+        return name == null ? "" : name;
+    }
 
+    public static String boosterStatus(EryBuyer plugin, Player player) {
+        String name = plugin.getShopManager() == null ? null : plugin.getShopManager().getPurchasedBoosterName(player.getUniqueId());
+        return HexUtils.colorize(name == null ? "&7Нет временного бустера" : name);
+    }
+
+    public static String boosterTimer(EryBuyer plugin, UUID uuid) {
+        long seconds = plugin.getShopManager() == null ? 0 : plugin.getShopManager().getRemainingBoosterSeconds(uuid);
+        return String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60);
+    }
+
+    private static String limit(String key, Context context) {
+        if (context == null || context.item() == null || context.soldNow() == null) return null;
+        switch (key) {
+            case "limit_max": return String.valueOf(context.item().getLimit());
+            case "limit_now": return String.valueOf(context.soldNow());
+            case "limit_remaining": return String.valueOf(Math.max(0, context.item().getLimit() - context.soldNow()));
+            default: return null;
+        }
+    }
+
+    private String best(String key) {
+        int separator = key.lastIndexOf('_');
+        if (separator < 1 || plugin.getBestManager() == null) return null;
         int slot;
         try {
-            slot = Integer.parseInt(key.substring(idx + 1));
-        } catch (NumberFormatException e) {
+            slot = Integer.parseInt(key.substring(separator + 1));
+        } catch (NumberFormatException ignored) {
             return null;
         }
-
         BestItem item = plugin.getBestManager().getActiveBySlot(slot);
         if (item == null) return "0";
-
-        switch (key.substring(0, idx)) {
-            case "custom_price_x1":
-                return Placeholders.formatDouble(item.getCustomPrice());
-            case "custom_price_x64":
-                return Placeholders.formatDouble(item.getCustomPrice64());
-            case "default_price":
-                return Placeholders.formatDouble(item.getDefaultPrice());
-            case "default_price_64":
-                return Placeholders.formatDouble(item.getDefaultPrice64());
-            case "limit":
-                return String.valueOf(item.getLimit());
-            case "limit_now":
-                return String.valueOf(plugin.getDataBase().getSoldAmount(player.getUniqueId(), item.getMaterialName()));
-            case "material":
-                return item.getMaterialName();
-            default:
-                return null;
+        switch (key.substring(0, separator)) {
+            case "custom_price_x1": return Placeholders.formatDouble(item.getCustomPrice());
+            case "custom_price_x64": return Placeholders.formatDouble(item.getCustomPrice64());
+            case "default_price": return Placeholders.formatDouble(item.getDefaultPrice());
+            case "default_price_64": return Placeholders.formatDouble(item.getDefaultPrice64());
+            case "limit": return String.valueOf(item.getLimit());
+            case "limit_now": return String.valueOf(plugin.getBestManager().getSoldAmount(item.getMaterialName()));
+            case "material": return item.getMaterialName();
+            default: return null;
         }
+    }
+
+    private String top(int position) {
+        List<Map.Entry<String, Long>> top = plugin.getDataBase().getTopPoints();
+        if (position <= 0 || top == null || position > top.size()) return EMPTY_TOP;
+        Map.Entry<String, Long> entry = top.get(position - 1);
+        String name = entry.getKey();
+        try {
+            OfflinePlayer offline = Bukkit.getOfflinePlayer(UUID.fromString(name));
+            if (offline.getName() != null) name = offline.getName();
+        } catch (IllegalArgumentException ignored) { }
+        return name + " " + entry.getValue();
+    }
+
+    private static String duration(long seconds) {
+        seconds = Math.max(0, seconds);
+        return String.format(Locale.ROOT, "%02d:%02d:%02d", seconds / 3600, seconds % 3600 / 60, seconds % 60);
     }
 }

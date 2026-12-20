@@ -1,6 +1,7 @@
 package com.agent1k.core.buyer.autobuyer;
 
 import com.agent1k.core.EryBuyer;
+import com.agent1k.core.buyer.best.manager.BestManager;
 import com.agent1k.core.config.Configs;
 import com.agent1k.core.db.Database;
 import com.agent1k.core.folia.Scheduler;
@@ -145,7 +146,7 @@ public class AutoBuyerMenuClickTest {
     }
     @Test
     public void qInBestMenuNeverTogglesOrSells() {
-        com.agent1k.core.buyer.best.BestManager best = mock(com.agent1k.core.buyer.best.BestManager.class);
+        BestManager best = mock(BestManager.class);
         when(plugin.getBestManager()).thenReturn(best);
         when(best.isBestMenu("farma")).thenReturn(true);
         when(event.getClick()).thenReturn(ClickType.DROP);
@@ -155,7 +156,7 @@ public class AutoBuyerMenuClickTest {
         listener.onInventoryClick(event);
         assertFalse(settings.isItemEnabled(player.getUniqueId(), Material.SUGAR_CANE));
         verify(player, never()).getInventory();
-        verify(best, never()).handleClick(any(), anyInt(), any());
+        verify(best, never()).sell(any(), anyInt(), anyInt());
     }
 
     @Test

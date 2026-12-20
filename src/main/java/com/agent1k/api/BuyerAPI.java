@@ -21,6 +21,8 @@ public interface BuyerAPI {
 
     void addPoints(@NotNull Player player, long amount);
 
+    void addPoints(@NotNull Player player, @NotNull String categoryId, long amount);
+
     double getMoneyMultiplier(@NotNull UUID uuid);
 
     double getBoosterMultiplier(@NotNull UUID uuid);

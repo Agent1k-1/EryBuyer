@@ -1,10 +1,11 @@
 package com.agent1k.core.db;
 
-import com.agent1k.core.buyer.boosters.PlayerBooster;
+import com.agent1k.core.buyer.category.progress.PlayerCategoryProgress;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public interface Database {
 
@@ -14,20 +15,10 @@ public interface Database {
 
     void saveAutoBuyerSetting(UUID uuid, String material, boolean enabled);
 
-    int getSoldAmount(@NotNull UUID uuid, @NotNull String material);
+    @Nullable
+    Map<String, Long> loadCategoryPoints(@NotNull UUID uuid);
 
-    void addSoldAmount(@NotNull UUID uuid, @NotNull String material, int amount);
-
-    void resetAllLimits();
-
-    void resetLimitsForMaterial(@NotNull String material);
-
-    @NotNull
-    PlayerBooster getPlayerData(@NotNull UUID uuid);
-
-    void save(@NotNull PlayerBooster booster);
-
-    void evictPlayer(@NotNull UUID uuid);
+    boolean saveCategoryProgress(@NotNull PlayerCategoryProgress progress);
 
     @NotNull
     List<Map.Entry<String, Long>> getTopPoints();

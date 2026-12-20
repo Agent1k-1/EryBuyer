@@ -1,8 +1,8 @@
 package com.agent1k.core.shop;
 
-import com.agent1k.core.shop.file.ShopFile;
-import com.agent1k.core.shop.item.ShopItem;
-import com.agent1k.core.shop.loader.ShopLoader;
+import com.agent1k.core.buyer.shop.file.ShopFile;
+import com.agent1k.core.buyer.shop.item.ShopItem;
+import com.agent1k.core.buyer.shop.loader.ShopLoader;
 import org.bukkit.event.inventory.ClickType;
 import org.junit.Rule;
 import org.junit.Test;

@@ -36,6 +36,11 @@ public class MessagesConfig {
     }
 
     @NotNull
+    public List<String> getMessageCategoryLevelUp() {
+        return messages.getStringList("message.category-level-up");
+    }
+
+    @NotNull
     public FileConfiguration getMessages() {
         return messages;
     }
@@ -76,11 +81,6 @@ public class MessagesConfig {
     @NotNull
     public List<String> getMessageNoPermission() {
         return messages.getStringList("message.error-permission");
-    }
-
-    @NotNull
-    public List<String> getMessageNewBooster() {
-        return messages.getStringList("message.new-booster");
     }
 
     @NotNull
@@ -129,12 +129,12 @@ public class MessagesConfig {
     }
     @NotNull
     public String getPlaceholderEnableItemAutobuyer() {
-        return messages.getString("placeholder.enable-item-autobuyer", "&a✔ [Включено]");
+        return messages.getString("placeholder.enable-item-autobuyer");
     }
 
     @NotNull
     public String getPlaceholderDisableItemAutobuyer() {
-        return messages.getString("placeholder.disable-item-autobuyer", "&c✘ [Выключено]");
+        return messages.getString("placeholder.disable-item-autobuyer");
     }
 
 }

@@ -1,29 +1,23 @@
 package com.agent1k.core.utils;
 
-import net.md_5.bungee.api.ChatColor;
+import java.util.regex.Pattern;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+public final class HexUtils {
+    private static final Pattern HEX = Pattern.compile("(?<![&§])#[A-Fa-f0-9]{6}");
+    private static final LegacyComponentSerializer INPUT = LegacyComponentSerializer.legacyAmpersand();
+    private static final LegacyComponentSerializer OUTPUT = LegacyComponentSerializer.builder()
+            .hexColors()
+            .useUnusualXRepeatedCharacterHexFormat()
+            .build();
 
-public class HexUtils {
-
-    private static final Pattern HEX_PATTERN = Pattern.compile("&#([A-Fa-f0-9]{6})");
+    private HexUtils() { }
 
     @Nullable
     public static String colorize(@Nullable String message) {
         if (message == null || message.isEmpty()) return message;
-
-        Matcher matcher = HEX_PATTERN.matcher(message);
-        StringBuffer buffer = new StringBuffer();
-
-        while (matcher.find()) {
-            String hex = matcher.group(1);
-            String replacement = ChatColor.of("#" + hex).toString();
-            matcher.appendReplacement(buffer, Matcher.quoteReplacement(replacement));
-        }
-
-        matcher.appendTail(buffer);
-        return ChatColor.translateAlternateColorCodes('&', buffer.toString());
+        String text = HEX.matcher(message.replace('§', '&')).replaceAll("&$0");
+        return OUTPUT.serialize(INPUT.deserialize(text));
     }
 }

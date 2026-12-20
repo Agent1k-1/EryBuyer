@@ -1,7 +1,7 @@
 package com.agent1k.core.folia.impl;
 
 import com.agent1k.core.folia.Scheduler;
-import com.agent1k.core.folia.SchedulerTask;
+import com.agent1k.core.folia.task.SchedulerTask;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;

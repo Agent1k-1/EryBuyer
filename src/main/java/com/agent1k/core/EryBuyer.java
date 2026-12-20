@@ -7,8 +7,8 @@ import com.agent1k.core.bossbar.Bossbars;
 import com.agent1k.core.bstats.Metrics;
 import com.agent1k.core.buyer.autobuyer.AutoBuyerManager;
 import com.agent1k.core.buyer.autobuyer.AutoBuyerSettingsManager;
-import com.agent1k.core.buyer.best.BestManager;
-import com.agent1k.core.buyer.boosters.BoosterManager;
+import com.agent1k.core.buyer.best.manager.BestManager;
+import com.agent1k.core.buyer.category.manager.CategoryManager;
 import com.agent1k.core.commands.AdbuyerCommand;
 import com.agent1k.core.commands.AutoBuyerCommand;
 import com.agent1k.core.commands.BuyerCommand;
@@ -22,23 +22,33 @@ import com.agent1k.core.db.Database;
 import com.agent1k.core.economy.VaultAPI;
 import com.agent1k.core.folia.FoliaDetector;
 import com.agent1k.core.folia.Scheduler;
-import com.agent1k.core.folia.SchedulerFactory;
+import com.agent1k.core.folia.impl.factory.SchedulerFactory;
 import com.agent1k.core.gui.BuyerGUI;
 import com.agent1k.core.gui.loader.MenuLoader;
 import com.agent1k.core.listeners.InventoryChangeListener;
 import com.agent1k.core.listeners.InventoryListener;
 import com.agent1k.core.listeners.PlayerQuitListener;
 import com.agent1k.core.papi.PlaceholderAPIHook;
-import com.agent1k.core.shop.ShopGUI;
-import com.agent1k.core.shop.ShopManager;
-import com.agent1k.core.update.UpdateChecker;
-import com.agent1k.core.shop.listener.ShopClickListener;
+import com.agent1k.core.buyer.shop.ShopGUI;
+import com.agent1k.core.buyer.shop.ShopManager;
+import com.agent1k.core.utils.update.UpdateChecker;
+import com.agent1k.core.buyer.shop.listener.ShopClickListener;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class EryBuyer extends JavaPlugin {
+
+    private static final String[] ASCII_LOGO = {
+            ChatColor.RED + "███████╗██████╗░██╗░░░██╗██████╗░██╗░░░██╗██╗░░░██╗███████╗██████╗░",
+            ChatColor.RED + "██╔════╝██╔══██╗╚██╗░██╔╝██╔══██╗██║░░░██║╚██╗░██╔╝██╔════╝██╔══██╗",
+            ChatColor.RED + "█████╗░░██████╔╝░╚████╔╝░██████╦╝██║░░░██║░╚████╔╝░█████╗░░██████╔╝",
+            ChatColor.RED + "██╔══╝░░██╔══██╗░░╚██╔╝░░██╔══██╗██║░░░██║░░╚██╔╝░░██╔══╝░░██╔══██╗",
+            ChatColor.RED + "███████╗██║░░██║░░░██║░░░██████╦╝╚██████╔╝░░░██║░░░███████╗██║░░██║",
+            ChatColor.RED + "╚══════╝╚═╝░░╚═╝░░░╚═╝░░░╚═════╝░░╚═════╝░░░░╚═╝░░░╚══════╝╚═╝░░╚═╝"
+    };
 
     private static EryBuyer instance;
     private VaultAPI vaultAPI;
@@ -49,7 +59,7 @@ public class EryBuyer extends JavaPlugin {
     private AutoBuyerManager autoBuyerManager;
     private AutoBuyerSettingsManager autoBuyerSettings;
     private Bossbars bossbars;
-    private BoosterManager boosterManager;
+    private CategoryManager categoryManager;
     private dbConfig dbConfig;
     private BestManager bestManager;
     private AddonManager addonManager;
@@ -57,6 +67,7 @@ public class EryBuyer extends JavaPlugin {
     private ShopGUI shopGUI;
     private Scheduler scheduler;
 
+    @Override
     public void onEnable() {
         instance = this;
 
@@ -74,13 +85,16 @@ public class EryBuyer extends JavaPlugin {
         menuLoader = new MenuLoader(this);
         menuLoader.saveDefaults(configManager.getRegisterMenu());
 
-        boosterManager = new BoosterManager(this);
-        boosterManager.enable();
         dbConfig = new dbConfig(this);
+        categoryManager = new CategoryManager(this);
+        if (!getDataBase().isConnected() || !categoryManager.enable()) {;
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
 
         vaultAPI = new VaultAPI(this);
-        Bukkit.getConsoleSender().sendMessage(vaultAPI.getStatus());
         if (!vaultAPI.isEnabled()) {
+            Bukkit.getConsoleSender().sendMessage(vaultAPI.getStatus());
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -108,7 +122,7 @@ public class EryBuyer extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new InventoryChangeListener(this), this);
         getServer().getPluginManager().registerEvents(new PlayerQuitListener(this), this);
 
-        if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
+        if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new PlaceholderAPIHook(this).register();
         }
 
@@ -126,16 +140,29 @@ public class EryBuyer extends JavaPlugin {
         Metrics metrics = new Metrics(this, pluginId);
         metrics.addCustomChart(new Metrics.SimplePie("chart_id", () -> "My value"));
         new UpdateChecker(this).check();
+        Bukkit.getConsoleSender().sendMessage(ASCII_LOGO);
+        Bukkit.getConsoleSender().sendMessage(ChatColor.WHITE + "Плагин: " + ChatColor.GREEN + "включён");
+        Bukkit.getConsoleSender().sendMessage(ChatColor.WHITE + "Версия: " + ChatColor.YELLOW + getDescription().getVersion());
+        Bukkit.getConsoleSender().sendMessage(ChatColor.WHITE + "Автор: " + ChatColor.AQUA + "Agent1k");
+        Bukkit.getConsoleSender().sendMessage(vaultAPI.getStatus());
+        Bukkit.getConsoleSender().sendMessage(ChatColor.WHITE + "Ядро: " + ChatColor.YELLOW + getServer().getName() + " (" + getServer().getVersion() + ")");
     }
 
+    @Override
     public void onDisable() {
         if (addonManager != null) addonManager.disable();
         if (autoBuyerManager != null) autoBuyerManager.shutdown();
         if (bossbars != null) bossbars.shutdown();
         if (bestManager != null) bestManager.shutdown();
         if (autoBuyerSettings != null) autoBuyerSettings.close();
+        if (categoryManager != null) categoryManager.close();
         if (dbConfig != null) dbConfig.close();
         EryBuyerAPI.unregister();
+        Bukkit.getConsoleSender().sendMessage(ASCII_LOGO);
+        Bukkit.getConsoleSender().sendMessage(ChatColor.WHITE + "Плагин: " + ChatColor.RED + "выключен");
+        Bukkit.getConsoleSender().sendMessage(ChatColor.WHITE + "Версия: " + ChatColor.YELLOW + getDescription().getVersion());
+        Bukkit.getConsoleSender().sendMessage(ChatColor.WHITE + "Автор: " + ChatColor.AQUA + "Agent1k");
+        Bukkit.getConsoleSender().sendMessage(ChatColor.WHITE + "Ядро: " + ChatColor.YELLOW + getServer().getName() + " (" + getServer().getVersion() + ")");
         instance = null;
     }
 
@@ -200,8 +227,8 @@ public class EryBuyer extends JavaPlugin {
     }
 
     @NotNull
-    public BoosterManager getBoosterManager() {
-        return boosterManager;
+    public CategoryManager getCategoryManager() {
+        return categoryManager;
     }
 
     @NotNull

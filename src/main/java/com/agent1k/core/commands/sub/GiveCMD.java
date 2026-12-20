@@ -59,8 +59,7 @@ public class GiveCMD implements subcommand {
         plugin.getDataBase().addTokens(target.getUniqueId(), amount);
 
         List<String> lines = plugin.getMessagesConfig().getMessageTokenGive().stream()
-                .map(line -> line.replace("%buyer_token_amount%", String.valueOf(amount)))
-                .map(line -> Placeholders.apply(line, target))
+                .map(line -> Placeholders.applyTokenAmount(line, target, amount))
                 .collect(Collectors.toList());
         root.send(target, lines);
     }

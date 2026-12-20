@@ -1,5 +1,6 @@
 package com.agent1k.core.folia;
 
+import com.agent1k.core.folia.task.SchedulerTask;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 

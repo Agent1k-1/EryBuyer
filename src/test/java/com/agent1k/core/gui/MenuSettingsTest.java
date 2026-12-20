@@ -33,7 +33,13 @@ public class MenuSettingsTest {
         assertEquals(15, diamond.pointsX1);
         assertEquals(3, diamond.tokensX1);
         for (String menu : Arrays.asList("mine", "farma", "food", "mob")) {
-            assertEquals(9, entries.get(menu).size());
+            assertEquals(10, entries.get(menu).size());
+            Entry progress = entries.get(menu).get(4);
+            assertNotNull(progress);
+            assertEquals("category-progress", progress.id);
+            assertEquals(org.bukkit.Material.EXPERIENCE_BOTTLE, progress.material);
+            assertEquals(0.0, progress.priceX1, 0.0);
+            assertTrue(progress.lore.stream().anyMatch(line -> line.contains("%buyer_category_points%")));
             assertEquals(Collections.singletonList("[sell] 1"), actions.get(menu).get(20).get(ClickType.LEFT));
             assertEquals(Collections.singletonList("[sell] all"), actions.get(menu).get(20).get(ClickType.SHIFT_RIGHT));
             assertTrue(actions.get(menu).get(40).get(ClickType.LEFT).contains("[openmenu] menu"));

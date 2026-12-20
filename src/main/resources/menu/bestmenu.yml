@@ -52,7 +52,7 @@ menu-settings:
       - '&#E73F3F▌ &fУмножение цены: &#E73F3Fx%custom-item-factor%'
       - '&#E73F3F▌ &fТекущая цена (за 1 шт.): &#E73F3F%custom-item-price-x1% монет'
       - '&#E73F3F▌'
-      - '&#E73F3F▌ &fЛимит продаж предмета: &#E73F3F%buyer_limit_now% &f/ &#E73F3F%buyer_limit_max%'
+      - '&#E73F3F▌ &fОбщий лимит продаж предмета: &#E73F3F%buyer_limit_now% &f/ &#E73F3F%buyer_limit_max%'
       - '&#E73F3F▌ &fМожно продать ещё &#E73F3F%buyer_limit_remaining% &fраз'
       - ''
       - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'

@@ -1,5 +1,6 @@
 package com.agent1k.core.folia;
 
+
 public final class FoliaDetector {
 
     private static final boolean FOLIA = detect();

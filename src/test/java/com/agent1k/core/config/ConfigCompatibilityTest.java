@@ -20,16 +20,18 @@ public class ConfigCompatibilityTest {
     }
 
     @Test
-    public void legacyAutobuyerBlockIsRemoved() {
+    public void existingConfigIsNotMigratedOrSaved() {
         JavaPlugin plugin = mock(JavaPlugin.class);
         YamlConfiguration config = YamlConfiguration.loadConfiguration(new File("src/main/resources/config.yml"));
         config.set("autobuyer-settings.default-item-enabled", false);
         config.set("autobuyer-settings.item-status.enabled", "old");
         when(plugin.getConfig()).thenReturn(config);
         new Configs(plugin).loadConfigs();
-        assertFalse(config.contains("autobuyer-settings", true));
+        assertTrue(config.contains("autobuyer-settings", true));
+        assertFalse(config.getBoolean("autobuyer-settings.default-item-enabled"));
+        assertEquals("old", config.getString("autobuyer-settings.item-status.enabled"));
         assertTrue(config.getStringList("register-menu").contains("menu/food.yml"));
-        verify(plugin).saveConfig();
+        verify(plugin, never()).saveConfig();
     }
 
     @Test
@@ -43,21 +45,21 @@ public class ConfigCompatibilityTest {
     }
 
     @Test
-    public void olderMessagesKeepDefaultItemStatuses() throws Exception {
-        MessagesConfig messages = messages(new YamlConfiguration());
-        assertEquals("&a✔ [Включено]", messages.getPlaceholderEnableItemAutobuyer());
-        assertEquals("&c✘ [Выключено]", messages.getPlaceholderDisableItemAutobuyer());
+    public void bundledMessagesProvideItemStatuses() throws Exception {
+        MessagesConfig messages = messages(YamlConfiguration.loadConfiguration(new File("src/main/resources/messages.yml")));
+        assertEquals("&#FF8A80✔ &f[Включено]", messages.getPlaceholderEnableItemAutobuyer());
+        assertEquals("&#B52B3D✘ &7[Выключено]", messages.getPlaceholderDisableItemAutobuyer());
     }
 
     @Test
-    public void olderConfigGetsUpdateCheckSwitch() {
+    public void missingUpdateCheckSwitchIsNotInserted() {
         JavaPlugin plugin = mock(JavaPlugin.class);
         YamlConfiguration config = YamlConfiguration.loadConfiguration(new File("src/main/resources/config.yml"));
         config.set("check-updates", null);
         when(plugin.getConfig()).thenReturn(config);
         new Configs(plugin).loadConfigs();
-        assertTrue(config.getBoolean("check-updates"));
-        verify(plugin).saveConfig();
+        assertFalse(config.contains("check-updates", true));
+        verify(plugin, never()).saveConfig();
     }
 
     private MessagesConfig messages(YamlConfiguration config) throws Exception {

@@ -1,14 +1,14 @@
 name: EryBuyer
-version: 'v3.1'
+version: '${project.version}'
 main: com.agent1k.core.EryBuyer
 api-version: '1.16'
 folia-supported: true
 author: Agent1k
 depend: [Vault]
-softdepend:
-  - PlaceholderAPI
+softdepend: [PlaceholderAPI]
 libraries:
   - org.xerial:sqlite-jdbc:3.44.0.0
+  - com.mysql:mysql-connector-j:8.0.33
 commands:
   buyer:
     aliases:
@@ -16,8 +16,6 @@ commands:
       - скупщик
   autobuyer:
   adbuyer:
-    aliases:
-      - buyeradmin
 permission:
   erybuyer.open:
     default: op

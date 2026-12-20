@@ -31,10 +31,8 @@ menu-settings:
     name: '&#E73F3F➥ &fИнформация о вас'
     lore:
       - ''
-      - '&#E73F3F▌ &fТекущий бустер: %buyer_booster_status%'
-      - '&#E73F3F▌ &fОсталось времени: &#E73F3F%buyer_booster_timer%'
-      - '&#E73F3F▌ &fМножитель: &#E73F3F(x%buyer_factor%)'
-      - '&#E73F3F▌ &fОчки скупщика: &#E73F3F%buyer_points% очков ✣'
+      - '&#E73F3F▌ &fМножитель прокачивается отдельно в каждой категории'
+      - '&#E73F3F▌ &fВсего очков категорий: &#E73F3F%buyer_total_points% очков ✣'
     slot: 22
     material: BOOK
   autobuyer:
@@ -46,7 +44,9 @@ menu-settings:
       - '[openmenu] autobuyer'
   Jewels:
     name: '&fДрагоценности'
-    lore: []
+    lore:
+      - ''
+      - '&#E73F3F➥ &fНажмите, чтобы открыть категорию'
     slot: 14
     material: DIAMOND
     left_click_action:
@@ -54,7 +54,9 @@ menu-settings:
       - '[openmenu] mine'
   Farming:
     name: '&fФермерство'
-    lore: []
+    lore:
+      - ''
+      - '&#E73F3F➥ &fНажмите, чтобы открыть категорию'
     slot: 21
     material: SUGAR_CANE
     left_click_action:
@@ -62,7 +64,9 @@ menu-settings:
       - '[openmenu] farma'
   mobs:
     name: '&fЛут с мобов'
-    lore: []
+    lore:
+      - ''
+      - '&#E73F3F➥ &fНажмите, чтобы открыть категорию'
     slot: 31
     material: GUNPOWDER
     left_click_action:
@@ -88,7 +92,9 @@ menu-settings:
     name: '&fЕда'
     material: PUMPKIN
     slot: 23
-    lore: []
+    lore:
+      - ''
+      - '&#E73F3F➥ &fНажмите, чтобы открыть категорию'
     left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] food'

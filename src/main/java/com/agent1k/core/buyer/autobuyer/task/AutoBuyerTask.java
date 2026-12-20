@@ -4,8 +4,7 @@ import com.agent1k.core.EryBuyer;
 import com.agent1k.core.action.ActionType;
 import com.agent1k.api.event.PlayerSellEvent;
 import com.agent1k.core.buyer.autobuyer.AutoBuyerManager;
-import com.agent1k.core.buyer.boosters.PlayerBooster;
-import com.agent1k.core.folia.SchedulerTask;
+import com.agent1k.core.folia.task.SchedulerTask;
 import com.agent1k.core.gui.entry.Entry;
 import com.agent1k.core.papi.Placeholders;
 import com.agent1k.core.utils.inventory.InventoryUtils;
@@ -96,10 +95,15 @@ public class AutoBuyerTask {
             if (!isSellable(entry)) continue;
             if (!plugin.getAutoBuyerSettings().isItemEnabled(player.getUniqueId(), entry.material)) continue;
 
-            int amount = InventoryUtils.remove(player, entry, InventoryUtils.count(player, entry));
+            int count = InventoryUtils.count(player, entry);
+            if (count == 0) continue;
+            if (!plugin.getCategoryManager().preparePlayer(player.getUniqueId())) return;
+            String categoryId = plugin.getCategoryManager().getResolver().forEntry(entry);
+            double multiplier = plugin.getCategoryManager().getMultiplier(player.getUniqueId(), categoryId);
+            int amount = InventoryUtils.remove(player, entry, count);
             if (amount == 0) continue;
 
-            sell(player, entry, amount);
+            sell(player, entry, amount, categoryId, multiplier);
         }
     }
 
@@ -107,11 +111,9 @@ public class AutoBuyerTask {
         return entry != null && entry.material != null && entry.priceX1 > 0;
     }
 
-    private void sell(@NotNull Player player, @NotNull Entry entry, int amount) {
-        PlayerBooster booster = plugin.getDataBase().getPlayerData(player.getUniqueId());
+    private void sell(@NotNull Player player, @NotNull Entry entry, int amount, String categoryId, double multiplier) {
 
         double basePrice = entry.priceX1 * amount;
-        double multiplier = plugin.getBoosterManager().getMoneyMultiplier(booster);
         double totalPrice = basePrice * multiplier;
 
         Economy economy = plugin.getEconomyManager().getEconomy();
@@ -120,12 +122,11 @@ public class AutoBuyerTask {
         }
 
         long pointsEarned = (long) entry.pointsX1 * amount;
-        plugin.getBoosterManager().addPointsAndCheckLevelUp(player, booster, pointsEarned);
+        plugin.getCategoryManager().addPoints(player, categoryId, pointsEarned);
 
         int tokensEarned = entry.tokensX1 * amount;
         if (tokensEarned > 0) plugin.getDataBase().addTokens(player.getUniqueId(), tokensEarned);
 
-        plugin.getScheduler().runAsync(() -> plugin.getDataBase().save(booster));
 
         Bukkit.getPluginManager().callEvent(
                 new PlayerSellEvent(player, entry.material, amount, totalPrice, pointsEarned));

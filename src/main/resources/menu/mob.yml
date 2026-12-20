@@ -28,6 +28,20 @@ panels:
       - 43
       - 44
 menu-settings:
+  category-progress:
+    name: '&#E73F3F✦ &fПрокачка предметов'
+    material: EXPERIENCE_BOTTLE
+    slot: 4
+    lore:
+      - ""
+      - '#E5212F⏵ #FFFFFFТекущая: #E5212F⏹ Категория #FFFFFF%buyer_category_name%'
+      - ""
+      - '#E5212F⏵ #FFFFFFУровень: &c%buyer_category_level%&7/&c%buyer_category_max_level%'
+      - '#E5212F⏵ #FFFFFFОчков категории: #FF5A5F%buyer_category_points%'
+      - ""
+      - '#E5212F⏵ #FFFFFFВаш текущий множитель: #FF5A5F%buyer_category_multiplier%'
+      - '#E5212F⏵ #FFFFFFОчков до следующего уровня: #FF5A5F%buyer_category_points_remaining%'
+      - '#E5212F⏵ #FFFFFFВаш прогресс: #FF5A5F%buyer_category_progress%'
   back:
     name: '&#E73F3F◀ &f&fОбратно'
     material: SPECTRAL_ARROW

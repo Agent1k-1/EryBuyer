@@ -1,7 +1,9 @@
 package com.agent1k.core.config;
 
 import com.agent1k.core.EryBuyer;
-import com.agent1k.core.db.*;
+import com.agent1k.core.db.Database;
+import com.agent1k.core.db.sqlite.SQLite;
+import com.agent1k.core.db.mysql.MySQL;
 import com.agent1k.core.db.type.DatabaseType;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;

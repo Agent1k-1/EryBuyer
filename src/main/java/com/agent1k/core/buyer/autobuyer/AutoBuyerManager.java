@@ -83,7 +83,7 @@ public class AutoBuyerManager {
             plugin.getBossBarManager().removeBossBar(player);
         }
 
-        plugin.getDataBase().evictPlayer(uuid);
+        plugin.getCategoryManager().evict(uuid);
     }
 
     public void shutdown() {

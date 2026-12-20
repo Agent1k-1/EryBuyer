@@ -3,7 +3,6 @@ package com.agent1k.api.impl;
 import com.agent1k.core.EryBuyer;
 import com.agent1k.api.BuyerAPI;
 import com.agent1k.api.addon.Addon;
-import com.agent1k.core.buyer.boosters.PlayerBooster;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -25,31 +24,32 @@ public class BuyerAPIImpl implements BuyerAPI {
 
     @Override
     public int getBoosterLevel(@NotNull UUID uuid) {
-        return plugin.getDataBase().getPlayerData(uuid).getCurrentLevel();
+        return plugin.getCategoryManager().getHighestLevel(uuid);
     }
 
     @Override
     public long getPoints(@NotNull UUID uuid) {
-        return plugin.getDataBase().getPlayerData(uuid).getTotalPoints();
+        return plugin.getCategoryManager().getTotalPoints(uuid);
     }
 
     @Override
     public void addPoints(@NotNull Player player, long amount) {
-        PlayerBooster booster = plugin.getDataBase().getPlayerData(player.getUniqueId());
-        plugin.getBoosterManager().addPointsAndCheckLevelUp(player, booster, amount);
-        plugin.getScheduler().runAsync(() -> plugin.getDataBase().save(booster));
+        plugin.getCategoryManager().addPoints(player, amount);
+    }
+
+    @Override
+    public void addPoints(@NotNull Player player, @NotNull String categoryId, long amount) {
+        plugin.getCategoryManager().addPoints(player, categoryId, amount);
     }
 
     @Override
     public double getMoneyMultiplier(@NotNull UUID uuid) {
-        PlayerBooster booster = plugin.getDataBase().getPlayerData(uuid);
-        return plugin.getBoosterManager().getMoneyMultiplier(booster);
+        return plugin.getCategoryManager().getHighestMultiplier(uuid);
     }
 
     @Override
     public double getBoosterMultiplier(@NotNull UUID uuid) {
-        PlayerBooster booster = plugin.getDataBase().getPlayerData(uuid);
-        return plugin.getBoosterManager().getBoosterMultiplier(booster);
+        return plugin.getCategoryManager().getHighestMultiplier(uuid);
     }
 
     @Override
