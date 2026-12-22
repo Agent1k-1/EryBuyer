@@ -2,6 +2,8 @@ package com.agent1k.core.buyer.autobuyer;
 
 import com.agent1k.core.EryBuyer;
 import com.agent1k.core.buyer.best.manager.BestManager;
+import com.agent1k.core.buyer.category.manager.CategoryManager;
+import com.agent1k.core.buyer.category.resolver.CategoryResolver;
 import com.agent1k.core.buyer.price.PriceManager;
 import com.agent1k.core.config.Configs;
 import com.agent1k.core.db.Database;
@@ -35,6 +37,10 @@ public class AutoBuyerMenuClickTest {
     public void setup() throws Exception {
         plugin = mock(EryBuyer.class);
         when(plugin.getPriceManager()).thenReturn(new PriceManager(plugin));
+        CategoryManager categories = mock(CategoryManager.class);
+        when(plugin.getCategoryManager()).thenReturn(categories);
+        when(categories.getResolver()).thenReturn(new CategoryResolver(plugin));
+        when(categories.getMultiplier(any(), any())).thenReturn(1.0);
         java.lang.reflect.Field enabled = JavaPlugin.class.getDeclaredField("isEnabled");
         enabled.setAccessible(true);
         enabled.set(plugin, true);

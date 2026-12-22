@@ -52,19 +52,18 @@ public final class PriceManager implements PriceAPI {
     }
 
     public Entry preview(Player player, Entry entry) {
-        if (entry.priceX1 <= 0 || providers.isEmpty()) return entry;
+        if (entry.priceX1 <= 0) return entry;
         return quote(player, entry, plugin.getCategoryManager().getResolver().forEntry(entry));
     }
 
     public Entry quote(Player player, Entry entry, String category) {
         double price = unitPrice(player, entry.material, entry.priceX1, category);
-        if (price == entry.priceX1 && (providers.isEmpty() || entry.priceX64 == price * 64)) return entry;
+        if (price == entry.priceX1 && entry.priceX64 == price * 64) return entry;
         return new Entry(entry.id, entry.material, entry.materialData, entry.name, entry.lore,
                 price, price * 64, entry.pointsX1, entry.tokensX1, entry.slot, entry.messageName, entry.customModelData);
     }
 
     public BestItem preview(Player player, BestItem item) {
-        if (providers.isEmpty()) return item;
         return quote(player, item, plugin.getCategoryManager().getResolver().forMaterial(item.getMaterial()));
     }
 

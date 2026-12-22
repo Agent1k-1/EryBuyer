@@ -88,6 +88,9 @@ public class CategoryManager {
         }
         ActionType.dispatchAll(plugin, player, actions);
         Bukkit.getPluginManager().callEvent(new PlayerLevelUpEvent(player, oldLevel, newLevel));
+        plugin.getScheduler().runForPlayer(player, () -> {
+            if (player.isOnline()) plugin.getBuyerGUI().refreshOpenInventory(player);
+        });
     }
 
     public void addPoints(Player player, long amount) {

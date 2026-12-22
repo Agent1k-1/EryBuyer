@@ -189,7 +189,8 @@ public class BestManager {
             int slot = e.getKey();
             BestItem item = e.getValue();
             if (slot >= inv.getSize()) continue;
-            inv.setItem(slot, buildItemStack(plugin.getPriceManager().preview(player, item), player));
+            ItemStack stack = buildItemStack(plugin.getPriceManager().preview(player, item), player);
+            if (!stack.equals(inv.getItem(slot))) inv.setItem(slot, stack);
         }
     }
 

@@ -20,6 +20,7 @@ import com.agent1k.core.economy.VaultAPI;
 import com.agent1k.core.folia.Scheduler;
 import com.agent1k.core.gui.BuyerGUI;
 import com.agent1k.core.gui.entry.Entry;
+import com.agent1k.core.gui.loader.MenuLoader;
 import com.agent1k.core.papi.Placeholders;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
@@ -35,6 +36,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.mockito.ArgumentCaptor;
 
+import java.io.File;
 import java.lang.reflect.Field;
 import java.util.List;
 import java.util.UUID;
@@ -96,7 +98,7 @@ public class PriceManagerTest {
 
     @Test
     public void providersRunOnceInOrderBeforeCategory() {
-        assertSame(entry, prices.preview(player, entry));
+        assertEquals(15, prices.preview(player, entry).priceX1, 0);
         assertEquals(10, api.getBasePrice(Material.DIAMOND), 0);
         assertEquals(15, api.getSellPrice(player, Material.DIAMOND), 0);
         api.registerPriceProvider(bonus);
@@ -108,7 +110,70 @@ public class PriceManagerTest {
         api.unregisterPriceProvider(bonus);
         assertEquals(30, api.getSellPrice(player, Material.DIAMOND), 0);
         api.unregisterPriceProvider(twice);
-        assertSame(entry, prices.preview(player, entry));
+        assertEquals(15, prices.preview(player, entry).priceX1, 0);
+    }
+
+    @Test
+    public void levelUpRefreshesOnlyThePlayersMenuAndUpdatesBothPrices() throws Exception {
+        Field dataFolder = JavaPlugin.class.getDeclaredField("dataFolder");
+        dataFolder.setAccessible(true);
+        dataFolder.set(plugin, new File("src/main/resources"));
+        when(plugin.getMenuRegistry()).thenReturn(new MenuLoader(plugin));
+        Database database = mock(Database.class);
+        when(database.saveCategoryProgress(any())).thenReturn(true);
+        when(plugin.getDataBase()).thenReturn(database);
+        Scheduler scheduler = mock(Scheduler.class);
+        when(plugin.getScheduler()).thenReturn(scheduler);
+        when(player.isOnline()).thenReturn(true);
+        CategoryManager categories = new CategoryManager(plugin);
+        when(plugin.getCategoryManager()).thenReturn(categories);
+        try {
+            assertTrue(categories.reload());
+            assertEquals("mine", categories.getResolver().forEntry(entry));
+            categories.addPoints(player, "mine", 999);
+            verifyNoInteractions(scheduler);
+            assertSame(entry, prices.preview(player, entry));
+
+            categories.addPoints(player, "mine", 1);
+            ArgumentCaptor<Runnable> update = ArgumentCaptor.forClass(Runnable.class);
+            verify(scheduler).runForPlayer(eq(player), update.capture());
+            update.getValue().run();
+            verify(plugin.getBuyerGUI()).refreshOpenInventory(player);
+            Entry offer = prices.preview(player, entry);
+            String lore = Placeholders.applyCategory("%prince-x1% / %prince-x64%", player, offer, 1, "mine");
+            assertEquals("11.00 / 704.00", lore.replace(',', '.'));
+            assertEquals(api.getSellPrice(player, Material.DIAMOND), offer.priceX1, 0);
+            ActionType.dispatch(plugin, player, "[sell] 64", "mine", 12);
+            verify(economy).depositPlayer(player, offer.priceX64);
+
+            Player other = mock(Player.class);
+            when(other.getUniqueId()).thenReturn(UUID.randomUUID());
+            assertSame(entry, prices.preview(other, entry));
+            Entry sugar = new Entry("sugar", Material.SUGAR_CANE, "Sugar", List.of(), 90, 5760, 20);
+            assertEquals("farma", categories.getResolver().forEntry(sugar));
+            assertSame(sugar, prices.preview(player, sugar));
+        } finally {
+            categories.close();
+        }
+    }
+
+    @Test
+    public void stackPreviewUsesActualUnitPriceEvenWithoutProviders() {
+        when(plugin.getCategoryManager().getMultiplier(player.getUniqueId(), null)).thenReturn(1.0);
+        Entry item = new Entry("diamond", Material.DIAMOND, "Diamond", List.of(), 10, 0, 12);
+        assertEquals(640, prices.preview(player, item).priceX64, 0);
+    }
+
+    @Test
+    public void demandPriceMatchesPayoutWithoutProviders() {
+        BestManager best = new BestManager(plugin);
+        BestItem item = new BestItem("Diamond", Material.DIAMOND, 10, 64, 12.5, 0, 0, 12);
+        best.getActiveItems().put(12, item);
+        BestItem offer = prices.preview(player, item);
+        String lore = Placeholders.applyBest("%custom-item-price-x1% / %custom-item-price-x64%", offer, 0);
+        assertEquals("18.75 / 1200.00", lore.replace(',', '.'));
+        best.sell(player, 12, 64);
+        verify(economy).depositPlayer(player, offer.getCustomPrice64());
     }
 
     @Test
