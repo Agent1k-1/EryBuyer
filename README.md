@@ -1,44 +1,40 @@
 # EryBuyer API
 
-[Русский](#русский) | [English](#english)
+[![Версия на JitPack](https://jitpack.io/v/Agent1k-1/EryBuyer.svg)](https://jitpack.io/#Agent1k-1/EryBuyer)
 
----
+Начиная с версии **v4**, API EryBuyer поддерживает **динамические цены**. Теперь плагины и аддоны могут менять цену предмета в зависимости от объёма продаж, времени или условий для конкретного игрока. Скупщик учитывает эту цену в меню, при ручной продаже, в автоскупке и в разделе повышенного спроса.
 
-## Русский
+В v4 также можно начислять очки отдельным категориям, управлять автопродажей каждого материала и отслеживать продажи предметов повышенного спроса через `PlayerSellEvent`.
 
-API EryBuyer позволяет другим плагинам читать данные игроков (уровень бустера, очки, множители, автопродажа, топ) и реагировать на события продажи и повышения уровня. Также можно писать аддоны, которые EryBuyer загружает сам из папки `plugins/EryBuyer/addons/`.
+[Подключение](#подключение) · [Динамические цены](#динамические-цены) · [Категории](#категории) · [Автоскупка](#автоскупка) · [События](#события) · [Аддоны](#аддоны) · [Меню](#меню)
 
-[![](https://jitpack.io/v/Agent1k-1/EryBuyer.svg)](https://jitpack.io/#Agent1k-1/EryBuyer)
+## Подключение
 
-### 1. Подключение
+Для разработки подключите EryBuyer как зависимость только для компиляции. На сервере установите EryBuyer v4, Vault и совместимый с Vault плагин экономики. Для плейсхолдеров `%buyer_…%` дополнительно понадобится PlaceholderAPI.
 
-В `plugin.yml` вашего плагина укажите зависимость, чтобы EryBuyer загрузился раньше:
+### Maven
 
-```yaml
-depend: [EryBuyer]
-# или, если API необязательно:
-softdepend: [EryBuyer]
-```
-
-Для API динамических цен нужен EryBuyer v4. Примеры JitPack ниже рассчитаны на публикацию тега `v4`. До публикации используйте локальный `EryBuyer-v4.jar` как зависимость только для компиляции.
-
-Для Maven
+Добавьте репозиторий и зависимость в соответствующие разделы `pom.xml`.
 
 ```xml
-<repository>
-    <id>jitpack</id>
-    <url>https://jitpack.io</url>
-</repository>
+<repositories>
+    <repository>
+        <id>jitpack</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
 
-<dependency>
-<groupId>com.github.Agent1k-1</groupId>
-    <artifactId>EryBuyer</artifactId>
-    <version>v4</version>
-    <scope>provided</scope>
-</dependency>
+<dependencies>
+    <dependency>
+        <groupId>com.github.Agent1k-1</groupId>
+        <artifactId>EryBuyer</artifactId>
+        <version>v4</version>
+        <scope>provided</scope>
+    </dependency>
+</dependencies>
 ```
 
-для gradle
+### Gradle
 
 ```groovy
 repositories {
@@ -50,404 +46,258 @@ dependencies {
 }
 ```
 
-### 2. Получение API
+### Доступ к API
 
-API регистрируется в `onEnable()` EryBuyer и снимается при его выключении.
+В `plugin.yml` вашего плагина выберите один из двух вариантов.
+
+**Обязательная зависимость** — если без EryBuyer ваш плагин не сможет работать.
+
+```yaml
+depend: [EryBuyer]
+```
+
+**Необязательная зависимость** — если ваш плагин может работать и без EryBuyer.
+
+```yaml
+softdepend: [EryBuyer]
+```
+
+Для обоих вариантов импортируйте классы API.
 
 ```java
 import com.agent1k.api.BuyerAPI;
 import com.agent1k.api.EryBuyerAPI;
-
-BuyerAPI api = EryBuyerAPI.getInstance();
 ```
 
-- `EryBuyerAPI.getInstance()` — бросает `IllegalStateException`, если API ещё не зарегистрировано.
-- `EryBuyerAPI.getInstanceOrNull()` — возвращает `null`, если EryBuyer не загружен. Используйте, когда EryBuyer указан в `softdepend`.
-
-Вызывайте API после включения EryBuyer (в `onEnable()` вашего плагина при `depend`, не в статических полях и не в конструкторе).
-
-### 3. Методы `BuyerAPI`
-
-| Метод | Описание |
-|---|---|
-| `int getBoosterLevel(UUID)` | Текущий уровень бустера игрока |
-| `long getPoints(UUID)` | Всего очков игрока |
-| `void addPoints(Player, long)` | Начислить очки; при достижении порога повышает уровень и вызывает `PlayerLevelUpEvent`. Данные сохраняются асинхронно |
-| `double getMoneyMultiplier(UUID)` | Множитель денег игрока |
-| `double getBoosterMultiplier(UUID)` | Множитель бустера игрока |
-| `boolean isAutobuyerEnabled(Player)` | Включена ли автопродажа |
-| `void toggleAutobuyer(Player)` | Переключить автопродажу |
-| `List<Map.Entry<String, Long>> getTopPoints()` | Топ игроков по очкам (ник → очки) |
-| `void registerAddon(Addon)` | Зарегистрировать аддон |
-| `void unregisterAddon(String)` | Снять регистрацию аддона по имени |
-| `Collection<Addon> getAddons()` | Зарегистрированные аддоны |
-
-Пример:
+При `softdepend` сначала проверьте, включён ли EryBuyer. Если API ещё не зарегистрирован, `getInstanceOrNull()` вернёт `null`.
 
 ```java
-BuyerAPI api = EryBuyerAPI.getInstance();
-UUID uuid = player.getUniqueId();
-
-int level = api.getBoosterLevel(uuid);
-long points = api.getPoints(uuid);
-double multiplier = api.getMoneyMultiplier(uuid);
-
-api.addPoints(player, 100);
-
-if (!api.isAutobuyerEnabled(player)) {
-    api.toggleAutobuyer(player);
+if (getServer().getPluginManager().isPluginEnabled("EryBuyer")) {
+    BuyerAPI api = EryBuyerAPI.getInstanceOrNull();
+    if (api != null) {
+        getLogger().info("Интеграция с EryBuyer доступна");
+    }
 }
 ```
 
-`addPoints` и `toggleAutobuyer` вызывайте из основного потока сервера.
-
-### Настройки автоскупщика
-
-Настройки автоскупщика находятся в обычном `menu/autobuyer.yml`, зарегистрированном в `register-menu`. Отдельная папка и реестр меню `autobuyer` больше не используются. Переход: `[openmenu] autobuyer`. Действия `[autobuyeritems] enable` и `[autobuyeritems] disable` включают или выключают все известные ресурсы для игрока; `[toggleautobuyer]` переключает общий режим. Команда `/autobuyer` сохраняет прежнее поведение.
-
-В обычных разделах скупщика клавиша выброса предмета (по умолчанию Q) переключает автопродажу материала. Предмет не выбрасывается и не продаётся этим нажатием. В повышенном спросе переключение автопродажи на Q отключено; статус предмета доступен для просмотра. Ctrl+Q, смена руки и цифровые клавиши не вызывают продажу. Для изменения фильтра требуется `erybuyer.autobuyer`. Фильтр работает независимо от общего режима автоскупщика, а ручные ЛКМ/ПКМ/Shift-клики сохраняют прежние правила.
-
-Статус и подсказка Q задаются непосредственно в `lore` предметов в `menu/mine.yml`, `menu/farma.yml`, `menu/mob.yml` и в шаблоне предметов `menu/bestmenu.yml`. `%autobuyer_item_status%` заменяется текущим состоянием; тексты состояний задаются в `messages.yml`: `placeholder.enable-item-autobuyer` и `placeholder.disable-item-autobuyer`. Дополнительные строки автоматически не добавляются: их можно менять и удалять в YAML каждого меню. До загрузки фильтра показывается состояние загрузки и автоматическая продажа приостановлена.
-
-Выбор сохраняется отдельно для каждого игрока в SQLite/MySQL и сохраняется после перезапуска. Данные предыдущей версии совместимы. При запуске старый отдельный реестр удаляется из config.yml, новый экран добавляется в обычный register-menu, стандартные старые кнопки перенаправляются в него. Старые файлы на установленном сервере больше не читаются.
-
-| Метод API | Поведение |
-|---|---|
-| `CompletableFuture<Void> loadAutobuyerSettings(UUID)` | Асинхронно загрузить фильтр; при ошибке future завершается исключением, загрузку можно повторить |
-| `boolean isAutobuyerSettingsLoaded(UUID)` | Проверить готовность фильтра |
-| `boolean isAutobuyerItemEnabled(UUID, Material)` | Разрешена ли автопродажа материала; до загрузки возвращает `false` |
-| `void setAutobuyerItemEnabled(Player, Material, boolean)` | Изменить выбор после успешной загрузки; иначе `IllegalStateException`. Изменение применяется сразу, запись в БД выполняется асинхронно |
-| `void openAutobuyerMenu(Player)` | Открыть обычное меню `autobuyer` |
-
-`setAutobuyerItemEnabled` вызывайте в потоке игрока (на Bukkit — в основном потоке, на Folia — в потоке региона игрока). Завершение `loadAutobuyerSettings` может происходить в фоновом потоке; перед изменением настроек переключитесь в поток игрока.
-
-### Динамические цены в v4
-
-`BuyerAPI` расширяет `com.agent1k.api.price.PriceAPI`. Пример для плагина с зависимостью от EryBuyer
+При `depend` получите экземпляр `BuyerAPI` в методе `onEnable()` или позже.
 
 ```java
+BuyerAPI api = EryBuyerAPI.getInstance();
+```
+
+До регистрации API вызов `getInstance()` выбрасывает `IllegalStateException`.
+
+## Динамические цены
+
+`BuyerAPI` наследует методы `PriceAPI`. Свою формулу цены можно подключить через `PriceProvider`.
+
+| Метод | Назначение |
+|---|---|
+| `double getBasePrice(Material)` | Получить базовую цену одной штуки в обычном меню |
+| `double getSellPrice(Player, Material)` | Узнать цену одной штуки для игрока с учётом провайдеров и множителя категории |
+| `void registerPriceProvider(PriceProvider)` | Подключить свой расчёт цены |
+| `void unregisterPriceProvider(PriceProvider)` | Отключить его, передав тот же экземпляр провайдера |
+
+Оба метода чтения цены возвращают `0`, если материал отсутствует в обычной скупке. Для повышенного спроса EryBuyer берёт отдельную базовую цену из [bestmenu.yml](src/main/resources/menu/bestmenu.yml) и дополнительно применяет множитель спроса.
+
+### Как рассчитывается выплата
+
+1. Первый провайдер получает игрока, материал и базовую цену за штуку. Следующие провайдеры получают результат предыдущего в порядке регистрации.
+2. Скупщик применяет множитель категории. Для предметов повышенного спроса он также учитывает действующий множитель спроса.
+3. При продаже скупщик умножает итоговую цену за штуку на количество проданных предметов.
+
+Например, при базовой цене 100 монет провайдер снижает цену на 10% до 90 монет. С множителем категории ×1,2 игрок получит 108 монет за штуку или 6 912 монет за 64 штуки. Для обычной продажи `getSellPrice` уже вернёт 108.
+
+### Пример плагина с динамической ценой
+
+Когда игроки суммарно продадут 1 000 алмазов, цена следующих продаж алмазов снизится на 10%. Для остальных материалов цена останется прежней. В этом примере счётчик хранится в памяти и обнуляется при перезапуске.
+
+```java
+package example.market;
+
+import com.agent1k.api.BuyerAPI;
 import com.agent1k.api.EryBuyerAPI;
+import com.agent1k.api.event.PlayerSellEvent;
 import com.agent1k.api.price.PriceProvider;
+import java.util.concurrent.atomic.AtomicLong;
 import org.bukkit.Material;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class DiamondPrices extends JavaPlugin {
+public final class DiamondMarket extends JavaPlugin implements Listener {
+    private final AtomicLong sold = new AtomicLong();
     private final PriceProvider prices = (player, material, price) ->
-            material == Material.DIAMOND ? price * 1.2 : price;
+            material == Material.DIAMOND && sold.get() >= 1_000 ? price * 0.9 : price;
+    private BuyerAPI api;
 
     @Override
     public void onEnable() {
+        api = EryBuyerAPI.getInstance();
+        api.registerPriceProvider(prices);
+        getServer().getPluginManager().registerEvents(this, this);
+    }
+
+    @EventHandler
+    public void onSell(PlayerSellEvent event) {
+        if (event.getMaterial() == Material.DIAMOND) {
+            sold.addAndGet(event.getAmount());
+        }
+    }
+
+    @Override
+    public void onDisable() {
+        if (api != null) api.unregisterPriceProvider(prices);
+    }
+}
+```
+
+Файл `plugin.yml` для этого примера
+
+```yaml
+name: DiamondMarket
+version: '1.0'
+main: example.market.DiamondMarket
+api-version: '1.16'
+depend: [EryBuyer]
+```
+
+> EryBuyer запрашивает цену при обновлении меню и повторно при продаже. Меняйте счётчики продаж только в обработчике `PlayerSellEvent`, иначе просмотр меню повлияет на цену.
+
+Храните данные для расчёта в памяти. На Folia провайдер может вызываться одновременно для нескольких игроков. Возвращайте положительное конечное число. Если провайдер вернёт ноль, отрицательное значение, `NaN`, бесконечность или выбросит `RuntimeException`, скупщик сохранит предыдущую цену.
+
+## Категории
+
+Каждая категория имеет собственные очки, уровни и множители. Идентификаторы задаются в [categories.yml](src/main/resources/categories.yml). В стандартной конфигурации доступны `mine`, `farma`, `mob` и `food`.
+
+| Метод | Назначение |
+|---|---|
+| `long getPoints(UUID)` | Получить сумму очков по всем категориям |
+| `void addPoints(Player, String, long)` | Начислить очки по ID категории, даже если меню закрыто |
+| `void addPoints(Player, long)` | Начислить очки категории открытого меню. Если категория не определена, начисления не будет |
+| `int getBoosterLevel(UUID)` | Получить наивысший уровень игрока среди всех категорий |
+| `double getMoneyMultiplier(UUID)` | Получить наибольший множитель среди категорий игрока |
+| `double getBoosterMultiplier(UUID)` | Получить то же значение, что и у `getMoneyMultiplier` |
+| `List<Map.Entry<String, Long>> getTopPoints()` | Получить до 100 игроков по сумме очков. Ключ содержит UUID в виде строки, значение — количество очков |
+
+Например, за выполнение задания шахтёра можно начислить 100 очков в категорию `mine`.
+
+```java
+api.addPoints(player, "mine", 100);
+long total = api.getPoints(player.getUniqueId());
+```
+
+Для расчёта стоимости конкретного предмета используйте `getSellPrice`. Наибольший множитель игрока может относиться к другой категории.
+
+## Автоскупка
+
+Общий переключатель управляет автоскупкой целиком. Фильтр определяет, какие материалы игрок разрешил продавать. Настройки каждого игрока сохраняются в SQLite или MySQL.
+
+| Метод | Назначение |
+|---|---|
+| `boolean isAutobuyerEnabled(Player)` | Проверить, включена ли автоскупка |
+| `void toggleAutobuyer(Player)` | Переключить общий режим |
+| `CompletableFuture<Void> loadAutobuyerSettings(UUID)` | Асинхронно загрузить фильтр игрока |
+| `boolean isAutobuyerSettingsLoaded(UUID)` | Проверить готовность фильтра |
+| `boolean isAutobuyerItemEnabled(UUID, Material)` | Проверить разрешение на продажу материала. До загрузки возвращает `false` |
+| `void setAutobuyerItemEnabled(Player, Material, boolean)` | Изменить фильтр после загрузки. До загрузки выбрасывает `IllegalStateException` |
+| `void openAutobuyerMenu(Player)` | Открыть [меню автоскупки](src/main/resources/menu/autobuyer.yml) |
+
+Чтобы запретить автопродажу алмазов при уже загруженном фильтре, вызовите следующий код в потоке игрока.
+
+```java
+if (api.isAutobuyerSettingsLoaded(player.getUniqueId())) {
+    api.setAutobuyerItemEnabled(player, Material.DIAMOND, false);
+}
+```
+
+Если фильтр ещё не готов, дождитесь успешного завершения `loadAutobuyerSettings`. Загрузка может завершиться в фоновом потоке. Перед изменением настроек вернитесь в поток игрока. На Bukkit это основной поток сервера, на Folia — поток региона игрока. Это же правило действует для `addPoints` и `toggleAutobuyer`.
+
+## События
+
+Оба события вызываются после изменения данных. Отменить их нельзя.
+
+| Событие | Когда вызывается | Доступные данные |
+|---|---|---|
+| `PlayerSellEvent` | После ручной продажи, автоскупки или продажи по повышенному спросу | `getPlayer()`, `getMaterial()`, `getAmount()`, `getPrice()`, `getPointsEarned()` |
+| `PlayerLevelUpEvent` | При повышении уровня категории | `getPlayer()`, `getOldLevel()`, `getNewLevel()` |
+
+`PlayerSellEvent.getPrice()` возвращает сумму за всю продажу. Чтобы узнать цену одной штуки в этой сделке, разделите сумму на `getAmount()`. Событие `PlayerLevelUpEvent` передаёт уровни без идентификатора категории.
+
+В [примере плагина](#пример-плагина-с-динамической-ценой) показана регистрация слушателя продаж. Для уведомления о повышении уровня добавьте в тот же класс ещё один обработчик и импортируйте `com.agent1k.api.event.PlayerLevelUpEvent`.
+
+```java
+@EventHandler
+public void onLevelUp(PlayerLevelUpEvent event) {
+    event.getPlayer().sendMessage("Уровень категории повышен до " + event.getNewLevel());
+}
+```
+
+## Аддоны
+
+EryBuyer загружает аддоны из папки `plugins/EryBuyer/addons/`. Для такого расширения нужен класс, который реализует `com.agent1k.core.addon.Addon` и имеет публичный конструктор без аргументов.
+
+Пример аддона, который повышает цену пшеницы на 15%
+
+```java
+package example.farm;
+
+import com.agent1k.api.EryBuyerAPI;
+import com.agent1k.api.price.PriceProvider;
+import com.agent1k.core.EryBuyer;
+import com.agent1k.core.addon.Addon;
+import org.bukkit.Material;
+
+public final class FarmBonus implements Addon {
+    private final PriceProvider prices = (player, material, price) ->
+            material == Material.WHEAT ? price * 1.15 : price;
+
+    @Override
+    public String getName() {
+        return "FarmBonus";
+    }
+
+    @Override
+    public String getVersion() {
+        return "1.0";
+    }
+
+    @Override
+    public void onEnable(EryBuyer plugin) {
         EryBuyerAPI.getInstance().registerPriceProvider(prices);
     }
 
     @Override
     public void onDisable() {
-        if (EryBuyerAPI.getInstanceOrNull() != null) {
-            EryBuyerAPI.getInstance().unregisterPriceProvider(prices);
-        }
+        EryBuyerAPI.getInstance().unregisterPriceProvider(prices);
     }
 }
 ```
 
-- `getBasePrice(material)` возвращает цену за штуку из обычного меню. `getSellPrice(player, material)` учитывает провайдеры и множитель категории. Оба метода возвращают 0 для материала вне обычной скупки.
-- Провайдеры вызываются по порядку регистрации. Первый получает цену из конфига, остальные получают результат предыдущего. Для повышенного спроса берётся собственная базовая цена из `bestmenu.yml`, затем к результату применяются множители категории и спроса.
-- Возвращайте положительную конечную цену за штуку. При некорректном значении или `RuntimeException` сохраняется предыдущая цена. Для отключения передайте тот же экземпляр провайдера.
-- Цена запрашивается при отрисовке меню и заново в момент продажи. Провайдер должен быстро читать текущую цену из памяти и поддерживать параллельные вызовы на Folia. Учитывайте объём продаж в `PlayerSellEvent`, чтобы просмотры меню не влияли на рынок.
-
-### 4. События
-
-Оба события не отменяемые и вызываются в основном потоке.
-
-**`PlayerSellEvent`** — игрок продал предметы через меню, автоскупку или повышенный спрос.
-
-| Метод | Описание |
-|---|---|
-| `getPlayer()` | Игрок |
-| `getMaterial()` | Материал предмета |
-| `getAmount()` | Количество проданного |
-| `getPrice()` | Итоговая цена |
-| `getPointsEarned()` | Полученные очки |
-
-**`PlayerLevelUpEvent`** — игрок повысил уровень бустера.
-
-| Метод | Описание |
-|---|---|
-| `getPlayer()` | Игрок |
-| `getOldLevel()` | Прошлый уровень |
-| `getNewLevel()` | Новый уровень |
-
-```java
-import com.agent1k.api.event.PlayerLevelUpEvent;
-import com.agent1k.api.event.PlayerSellEvent;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-
-public class BuyerListener implements Listener {
-
-    @EventHandler
-    public void onSell(PlayerSellEvent event) {
-        event.getPlayer().sendMessage("Продано " + event.getAmount() + " " + event.getMaterial()
-                + " за " + event.getPrice() + ", очков: " + event.getPointsEarned());
-    }
-
-    @EventHandler
-    public void onLevelUp(PlayerLevelUpEvent event) {
-        event.getPlayer().sendMessage("Уровень " + event.getOldLevel() + " → " + event.getNewLevel());
-    }
-}
-```
-
-Зарегистрируйте слушатель как обычно: `getServer().getPluginManager().registerEvents(new BuyerListener(), this);`
-
-### 5. Аддоны
-
-Аддон — отдельный jar, который EryBuyer загружает при старте из `plugins/EryBuyer/addons/`. Для сборки нужен полный jar EryBuyer (интерфейс `com.agent1k.core.addon.Addon`).
-
-**1) Главный класс:**
-
-```java
-import com.agent1k.core.EryBuyer;
-import com.agent1k.core.addon.Addon;
-import org.jetbrains.annotations.NotNull;
-
-public class MyAddon implements Addon {
-
-    @Override
-    public @NotNull String getName() {
-        return "MyAddon";
-    }
-
-    @Override
-    public @NotNull String getVersion() {
-        return "1.0";
-    }
-
-    @Override
-    public void onEnable(@NotNull EryBuyer plugin) {
-        plugin.getLogger().info("MyAddon включён");
-    }
-
-    @Override
-    public void onDisable() {
-    }
-}
-```
-
-У класса должен быть публичный конструктор без аргументов.
-
-**2) Файл `addon.yml`** в корне jar аддона:
+Поместите `addon.yml` в корень JAR аддона. Поле `main` должно содержать полное имя класса.
 
 ```yaml
-name: MyAddon
-main: com.example.myaddon.MyAddon
-version: 1.0
+name: FarmBonus
+main: example.farm.FarmBonus
+version: '1.0'
 ```
 
-`name` и `main` обязательны.
+Скопируйте JAR в `plugins/EryBuyer/addons/` и перезапустите сервер. EryBuyer сам вызовет `onEnable` и зарегистрирует аддон. При выключении он вызовет `onDisable` и удалит запись из реестра.
 
-**3)** Положите jar в `plugins/EryBuyer/addons/` и перезапустите сервер. При успехе в консоли появится `Аддон загружен: MyAddon v1.0`.
+### Реестр аддонов
 
-Аддон загружается через отдельный загрузчик классов с родителем из EryBuyer, поэтому ему доступны классы EryBuyer, Bukkit и зависимости EryBuyer (например Vault). Слушатели событий аддон регистрирует через `plugin` из `onEnable`.
+Для работы с реестром используется интерфейс `com.agent1k.api.addon.Addon`. Он предоставляет имя и версию аддона.
 
----
-
-## English
-
-The EryBuyer API lets other plugins read player data (booster level, points, multipliers, autobuyer state, leaderboard) and react to sell and level-up events. You can also write addons that EryBuyer loads itself from the `plugins/EryBuyer/addons/` folder.
-
-### 1. Setup
-
-[![](https://jitpack.io/v/Agent1k-1/EryBuyer.svg)](https://jitpack.io/#Agent1k-1/EryBuyer)
-
-Declare EryBuyer in your plugin's `plugin.yml` so it loads first:
-
-```yaml
-depend: [EryBuyer]
-# or, if the API is optional:
-softdepend: [EryBuyer]
-```
-
-Add EryBuyer to your project dependencies with the `provided` scope.
-
-Via JitPack:
-
-```xml
-<repository>
-    <id>jitpack</id>
-    <url>https://jitpack.io</url>
-</repository>
-
-<dependency>
-    <groupId>com.github.YOUR_ACCOUNT</groupId>
-    <artifactId>EryBuyer</artifactId>
-    <version>v4</version>
-    <scope>provided</scope>
-</dependency>
-```
-
-### 2. Getting the API
-
-The API is registered in EryBuyer's `onEnable()` and unregistered when it shuts down.
-
-```java
-import com.agent1k.api.BuyerAPI;
-import com.agent1k.api.EryBuyerAPI;
-
-BuyerAPI api = EryBuyerAPI.getInstance();
-```
-
-- `EryBuyerAPI.getInstance()` throws `IllegalStateException` if the API is not registered yet.
-- `EryBuyerAPI.getInstanceOrNull()` returns `null` if EryBuyer is not loaded. Use it when EryBuyer is a `softdepend`.
-
-Call the API after EryBuyer has enabled (in your plugin's `onEnable()` when using `depend`; not in static fields or constructors).
-
-### 3. `BuyerAPI` methods
-
-| Method | Description |
+| Метод | Назначение |
 |---|---|
-| `int getBoosterLevel(UUID)` | Player's current booster level |
-| `long getPoints(UUID)` | Player's total points |
-| `void addPoints(Player, long)` | Add points; levels the player up when a threshold is reached and fires `PlayerLevelUpEvent`. Data is saved asynchronously |
-| `double getMoneyMultiplier(UUID)` | Player's money multiplier |
-| `double getBoosterMultiplier(UUID)` | Player's booster multiplier |
-| `boolean isAutobuyerEnabled(Player)` | Whether the autobuyer is on |
-| `void toggleAutobuyer(Player)` | Toggle the autobuyer |
-| `List<Map.Entry<String, Long>> getTopPoints()` | Leaderboard by points (name → points) |
-| `void registerAddon(Addon)` | Register an addon |
-| `void unregisterAddon(String)` | Unregister an addon by name |
-| `Collection<Addon> getAddons()` | Registered addons |
+| `void registerAddon(Addon)` | Добавить запись об аддоне |
+| `void unregisterAddon(String)` | Удалить запись по имени |
+| `Collection<Addon> getAddons()` | Получить зарегистрированные аддоны |
 
-Example:
+## Меню
 
-```java
-BuyerAPI api = EryBuyerAPI.getInstance();
-UUID uuid = player.getUniqueId();
-
-int level = api.getBoosterLevel(uuid);
-long points = api.getPoints(uuid);
-double multiplier = api.getMoneyMultiplier(uuid);
-
-api.addPoints(player, 100);
-
-if (!api.isAutobuyerEnabled(player)) {
-    api.toggleAutobuyer(player);
-}
-```
-
-Call `addPoints` and `toggleAutobuyer` from the main server thread.
-
-### Dynamic prices in v4
-
-Use the local v4 jar until the `v4` tag is available on JitPack. `BuyerAPI` extends `com.agent1k.api.price.PriceAPI`. Register a `PriceProvider` with `api.registerPriceProvider(provider)` and pass the same instance to `api.unregisterPriceProvider(provider)` on disable.
-
-```java
-PriceProvider provider = (player, material, price) ->
-        material == Material.DIAMOND ? price * 1.2 : price;
-```
-
-`getBasePrice(material)` reads the regular unit price. `getSellPrice(player, material)` includes providers and the category multiplier. Both return zero for materials outside regular menus. Providers run in registration order before multipliers. High-demand offers start from their own configured base price and retain the demand multiplier. Invalid results and runtime exceptions leave the previous price in place.
-
-Menus and sales query prices independently. Keep providers fast, thread-safe and free of side effects. Track actual sales through `PlayerSellEvent`.
-
-### 4. Events
-
-Both events are not cancellable and are fired on the main thread.
-
-**`PlayerSellEvent`** — a player sold items through the regular menu, the autobuyer or a high-demand offer.
-
-| Method | Description |
-|---|---|
-| `getPlayer()` | The player |
-| `getMaterial()` | Item material |
-| `getAmount()` | Amount sold |
-| `getPrice()` | Total price |
-| `getPointsEarned()` | Points earned |
-
-**`PlayerLevelUpEvent`** — a player's booster level went up.
-
-| Method | Description |
-|---|---|
-| `getPlayer()` | The player |
-| `getOldLevel()` | Previous level |
-| `getNewLevel()` | New level |
-
-```java
-import com.agent1k.api.event.PlayerLevelUpEvent;
-import com.agent1k.api.event.PlayerSellEvent;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-
-public class BuyerListener implements Listener {
-
-    @EventHandler
-    public void onSell(PlayerSellEvent event) {
-        event.getPlayer().sendMessage("Sold " + event.getAmount() + " " + event.getMaterial()
-                + " for " + event.getPrice() + ", points: " + event.getPointsEarned());
-    }
-
-    @EventHandler
-    public void onLevelUp(PlayerLevelUpEvent event) {
-        event.getPlayer().sendMessage("Level " + event.getOldLevel() + " → " + event.getNewLevel());
-    }
-}
-```
-
-Register the listener as usual: `getServer().getPluginManager().registerEvents(new BuyerListener(), this);`
-
-### 5. Addons
-
-An addon is a separate jar that EryBuyer loads at startup from `plugins/EryBuyer/addons/`. Building one requires the full EryBuyer jar (the `com.agent1k.core.addon.Addon` interface).
-
-**1) Main class:**
-
-```java
-import com.agent1k.core.EryBuyer;
-import com.agent1k.core.addon.Addon;
-import org.jetbrains.annotations.NotNull;
-
-public class MyAddon implements Addon {
-
-    @Override
-    public @NotNull String getName() {
-        return "MyAddon";
-    }
-
-    @Override
-    public @NotNull String getVersion() {
-        return "1.0";
-    }
-
-    @Override
-    public void onEnable(@NotNull EryBuyer plugin) {
-        plugin.getLogger().info("MyAddon enabled");
-    }
-
-    @Override
-    public void onDisable() {
-    }
-}
-```
-
-The class must have a public no-argument constructor.
-
-**2) `addon.yml`** at the root of the addon jar:
-
-```yaml
-name: MyAddon
-main: com.example.myaddon.MyAddon
-version: 1.0
-```
-
-`name` and `main` are required.
-
-**3)** Put the jar into `plugins/EryBuyer/addons/` and restart the server. On success the console prints `Аддон загружен: MyAddon v1.0`.
-
-The addon is loaded through its own class loader whose parent is EryBuyer's, so it can use EryBuyer, Bukkit and EryBuyer's dependency classes (for example Vault). Register event listeners from the addon using the `plugin` instance passed to `onEnable`.
-
-
-### Действия кнопок меню
-
-В `menu-settings` и `item-settings` действия задаются отдельно для каждого клика:
+В разделах `menu-settings` и `item-settings` каждому типу клика можно назначить свой список действий. Примеры конфигураций находятся в [папке menu](src/main/resources/menu).
 
 ```yaml
 left_click_action:
@@ -458,18 +308,21 @@ shift_left_click_action:
   - '[sell] all'
 shift_right_click_action:
   - '[sell] all'
+middle_click_action:
+  - '[openmenu] autobuyer'
 ```
 
-`[sell]` принимает положительное целое количество или `all`. Продажа указанного количества требует наличия всех предметов. Цены и награды остаются в параметрах предмета. В меню повышенного спроса действия задаются у шаблона со списком слотов, лимиты продаж сохраняются.
+Для продажи фиксированного количества у игрока должно быть достаточно предметов. В [меню повышенного спроса](src/main/resources/menu/bestmenu.yml) действует общий лимит для всех игроков. Действие `[sell] all` продаст не больше оставшегося лимита.
 
-Обычные кнопки используют тот же формат:
+| Действие | Результат |
+|---|---|
+| `[openmenu] menu` | Открыть главное меню |
+| `[toggleautobuyer]` | Переключить автоскупку |
+| `[autobuyeritems] enable` / `[autobuyeritems] disable` | Разрешить или запретить автопродажу всех известных материалов |
+| `[buy] temp-money-x2` | Купить товар по ID из [shop.yml](src/main/resources/shop/shop.yml) |
+| `[sound] BLOCK_ENDER_CHEST_CLOSE` | Воспроизвести звук |
+| `[message] &aГотово` | Отправить сообщение игроку |
+| `[command] spawn` | Выполнить команду от имени игрока |
+| `[close]` | Закрыть меню |
 
-```yaml
-left_click_action:
-  - '[sound] BLOCK_ENDER_CHEST_CLOSE'
-  - '[openmenu] menu'
-```
-
-Также поддерживается `middle_click_action`. Каждый тип клика выполняет только свой список; без списка действий клик ничего не делает. Старый ключ `action` больше не поддерживается: в существующих меню его нужно заменить на нужные `*_click_action`, а предметам добавить действия продажи. Обновлённые примеры находятся в `src/main/resources/menu`.
-
-Q по-прежнему переключает автоскупку предмета встроенной логикой, без акшиона в конфигурации.
+В обычных категориях игрок с правом `erybuyer.autobuyer` может навести курсор на предмет и нажать **Q**, чтобы переключить его автопродажу. В меню повышенного спроса эта клавиша отключена. Для показа состояния добавьте `%autobuyer_item_status%` в `lore`. Тексты статусов задаются в [messages.yml](src/main/resources/messages.yml) ключами `placeholder.enable-item-autobuyer` и `placeholder.disable-item-autobuyer`.
