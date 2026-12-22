@@ -1,5 +1,6 @@
 package com.agent1k.core.buyer.best.manager;
 
+import com.agent1k.api.event.PlayerSellEvent;
 import com.agent1k.core.EryBuyer;
 import com.agent1k.core.action.ActionType;
 import com.agent1k.core.buyer.best.config.BestConfig;
@@ -25,7 +26,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
@@ -189,7 +189,7 @@ public class BestManager {
             int slot = e.getKey();
             BestItem item = e.getValue();
             if (slot >= inv.getSize()) continue;
-            inv.setItem(slot, buildItemStack(item, player));
+            inv.setItem(slot, buildItemStack(plugin.getPriceManager().preview(player, item), player));
         }
     }
 
@@ -208,7 +208,11 @@ public class BestManager {
         List<String> lore = bestConfig.getTemplateLore().stream()
                 .map(line -> applyBest(line, player, item))
                 .collect(Collectors.toList());
-        if (getSoldAmount(item.getMaterialName()) >= item.getLimit()) lore.add(HexUtils.colorize("&cПредмет выкуплен. Дождитесь обновления спроса."));
+        if (getSoldAmount(item.getMaterialName()) >= item.getLimit()) {
+            for (String line : plugin.getMessagesConfig().getBestItemSoldOutLore()) {
+                lore.add(applyBest(line, player, item));
+            }
+        }
         meta.setLore(lore);
 
         stack.setItemMeta(meta);
@@ -218,7 +222,6 @@ public class BestManager {
     @NotNull
     private String applyBest(@Nullable String input, @NotNull Player player, @NotNull BestItem item) {
         if (input == null) return "";
-        UUID uuid = player.getUniqueId();
         int soldNow = getSoldAmount(item.getMaterialName());
         return Placeholders.applyBest(input, player, item, soldNow);
     }
@@ -274,7 +277,8 @@ public class BestManager {
 
         if (!plugin.getCategoryManager().preparePlayer(player.getUniqueId())) return;
         String categoryId = plugin.getCategoryManager().getResolver().forMaterial(item.getMaterial());
-        double moneyMultiplier = plugin.getCategoryManager().getMultiplier(player.getUniqueId(), categoryId);
+        BestItem offer = plugin.getPriceManager().quote(player, item, categoryId);
+        if (offer.getCustomPrice() <= 0 || !Double.isFinite(offer.getCustomPrice() * cappedRequest)) return;
         int actual = InventoryUtils.remove(player, item.getMaterial(), cappedRequest);
         if (actual <= 0) {
             sendNoItem(player, item, cappedRequest);
@@ -284,7 +288,7 @@ public class BestManager {
 
         soldAmounts.merge(item.getMaterialName(), actual, Integer::sum);
 
-        double totalPrice = item.getCustomPrice() * actual * moneyMultiplier;
+        double totalPrice = offer.getCustomPrice() * actual;
 
         Economy econ = plugin.getEconomyManager().getEconomy();
         if (econ != null) econ.depositPlayer(player, totalPrice);
@@ -295,15 +299,10 @@ public class BestManager {
         int tokensEarned = item.getTokensX1() * actual;
         if (tokensEarned > 0) plugin.getDataBase().addTokens(player.getUniqueId(), tokensEarned);
 
+        plugin.getServer().getPluginManager().callEvent(
+                new PlayerSellEvent(player, item.getMaterial(), actual, totalPrice, pointsEarned));
 
-        Entry pseudoEntry = new Entry(item.getMaterialName(), item.getMaterial(), item.getMaterialName(), item.getMaterialName(), Collections.emptyList(), item.getCustomPrice(), item.getCustomPrice64(), item.getSlot());
-        List<String> lines = plugin.getMessagesConfig().getMessageSuccessfullyBuyer().stream()
-                .map(line -> {
-                    int soldNow = getSoldAmount(item.getMaterialName());
-                    return Placeholders.applyBest(line, player, item, soldNow, pseudoEntry, actual, totalPrice);
-                })
-                .collect(Collectors.toList());
-        ActionType.dispatchAll(plugin, player, lines);
+        sendMessages(plugin.getMessagesConfig().getMessageSuccessfullyBuyer(), player, offer, actual, totalPrice);
 
         playExchangeSound(player);
         for (Player viewer : plugin.getServer().getOnlinePlayers()) refreshOpenMenu(viewer);
@@ -320,23 +319,20 @@ public class BestManager {
     }
 
     private void sendNoItem(@NotNull Player player, @NotNull BestItem item, int amount) {
-        Entry pseudoEntry = new Entry(item.getMaterialName(), item.getMaterial(), item.getMaterialName(), item.getMaterialName(), Collections.emptyList(), item.getCustomPrice(), item.getCustomPrice64(), item.getSlot());
-        List<String> lines = plugin.getMessagesConfig().getMessageNoItem().stream()
-                .map(line -> {
-                    int soldNow = getSoldAmount(item.getMaterialName());
-                    return Placeholders.applyBest(line, player, item, soldNow, pseudoEntry, amount, pseudoEntry.priceX1);
-                })
-                .collect(Collectors.toList());
-        ActionType.dispatchAll(plugin, player, lines);
+        sendMessages(plugin.getMessagesConfig().getMessageNoItem(), player, item, amount);
     }
 
     private void sendMessages(@NotNull List<String> template, @NotNull Player player, @NotNull BestItem item, int amount) {
-        Entry pseudoEntry = new Entry(item.getMaterialName(), item.getMaterial(), item.getMaterialName(), item.getMaterialName(), Collections.emptyList(), item.getCustomPrice(), item.getCustomPrice64(), item.getSlot());
+        BestItem offer = plugin.getPriceManager().preview(player, item);
+        sendMessages(template, player, offer, amount, offer.getCustomPrice());
+    }
+
+    private void sendMessages(List<String> template, Player player, BestItem item, int amount, double price) {
+        int soldNow = getSoldAmount(item.getMaterialName());
+        Entry pseudoEntry = new Entry(item.getMaterialName(), item.getMaterial(), item.getMaterialName(),
+                item.getMaterialName(), Collections.emptyList(), item.getCustomPrice(), item.getCustomPrice64(), item.getSlot());
         List<String> lines = template.stream()
-                .map(line -> {
-                    int soldNow = getSoldAmount(item.getMaterialName());
-                    return Placeholders.applyBest(line, player, item, soldNow, pseudoEntry, amount, pseudoEntry.priceX1);
-                })
+                .map(line -> Placeholders.applyBest(line, player, item, soldNow, pseudoEntry, amount, price))
                 .collect(Collectors.toList());
         ActionType.dispatchAll(plugin, player, lines);
     }

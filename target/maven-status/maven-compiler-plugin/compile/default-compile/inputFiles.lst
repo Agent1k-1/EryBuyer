@@ -4,6 +4,7 @@ C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\autobuyer\AutoBuyerSett
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\category\progress\level\CategoryLevel.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\folia\Scheduler.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\gui\holder\MenuHolder.java
+C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\price\PriceManager.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\addon\exception\AddonLoadException.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\category\config\CategoryConfig.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\db\Database.java
@@ -14,6 +15,7 @@ C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\action\impl\AutoBuyerItemsAct
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\config\MessagesConfig.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\api\addon\Addon.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\db\mysql\repository\TokenRepository.java
+C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\shop\manager\ShopManager.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\shop\loader\ShopLoader.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\category\progress\CategoryProgressStore.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\action\impl\MessageAction.java
@@ -25,6 +27,7 @@ C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\gui\click\ClickActions.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\folia\task\SchedulerTask.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\EryBuyer.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\best\config\BestConfig.java
+C:\UPlugin\EryBuyer\src\main\java\com\agent1k\api\price\PriceProvider.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\shop\listener\ShopClickListener.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\category\progress\PlayerCategoryProgress.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\folia\impl\factory\SchedulerFactory.java
@@ -71,11 +74,11 @@ C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\db\mysql\connection\MySQLConn
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\shop\type\ShopItemType.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\best\manager\BestManager.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\gui\service\ItemStackService.java
-C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\shop\ShopManager.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\db\sqlite\repository\TokenRepository.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\api\event\PlayerLevelUpEvent.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\autobuyer\task\AutoBuyerTask.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\buyer\shop\ShopGUI.java
+C:\UPlugin\EryBuyer\src\main\java\com\agent1k\api\price\PriceAPI.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\action\impl\CommandAction.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\action\impl\ToggleAutoBuyerAction.java
 C:\UPlugin\EryBuyer\src\main\java\com\agent1k\core\listeners\PlayerQuitListener.java

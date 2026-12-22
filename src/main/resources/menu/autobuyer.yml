@@ -1,60 +1,58 @@
-name: '&#7D2626Скупщик &#B58A8A| &#E73F3FАвтоскупщик'
+name: '&8Скупщик &#AE6470» &#BE203BАвтоскупщик'
 size: 45
+
 panels:
+  - material: RED_STAINED_GLASS
+    name: ''
+    slots: [0, 8, 36, 44]
   - material: RED_STAINED_GLASS_PANE
-    custom-model-data: 0
-    name: ' '
-    slots:
-      - 0
-      - 1
-      - 2
-      - 6
-      - 7
-      - 8
-      - 9
-      - 10
-      - 16
-      - 17
-      - 18
-      - 26
-      - 27
-      - 28
-      - 34
-      - 35
-      - 36
-      - 37
-      - 38
-      - 42
-      - 43
-      - 44
+    name: ''
+    slots: [1, 7, 9, 17, 18, 26, 27, 35, 37, 43]
+  - material: BLACK_STAINED_GLASS_PANE
+    name: ''
+    slots: [2, 6, 10, 16, 28, 34, 38, 42]
+
 menu-settings:
   enable-all:
-    name: '&f➥ Включить &fВсе предметы &#B58A8A(ЛКМ)'
+    name: '&#FF4656+ &fВключить всё'
+    lore:
+      - ''
+      - '&#FF4656 ЛКМ &#DFB7BC» &fРазрешить продажу всех товаров'
     material: LIME_DYE
     custom-model-data: 0
     slot: 20
     left_click_action:
       - '[autobuyeritems] enable'
+
   toggle:
-    name: '&f✦ Переключить &fАвто-Скупку &#B58A8A(ЛКМ)'
+    name: '&#FF4656⚙ &fАвтоскупщик'
+    lore:
+      - ''
+      - '&#BE3043 ▌ &fСтатус %autobuyer_status%'
+      - ''
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПереключить автоскупщик'
     material: CLOCK
     custom-model-data: 0
     slot: 22
-    lore:
-      - ''
-      - '&fСтатус: %autobuyer_status%'
     left_click_action:
       - '[toggleautobuyer]'
+
   disable-all:
-    name: '&#C92E40➥ Выключить &fВсе предметы &#B58A8A(ЛКМ)'
+    name: '&#FF4656− &fВыключить всё'
+    lore:
+      - ''
+      - '&#FF4656 ЛКМ &#DFB7BC» &fЗапретить продажу всех товаров'
     material: RED_DYE
     custom-model-data: 0
     slot: 24
     left_click_action:
       - '[autobuyeritems] disable'
+
   back:
-    name: '&#E73F3F◀ &f&fОбратно'
-    lore: []
+    name: '&#FF4656◀ &fНазад'
+    lore:
+      - ''
+      - '&#FF4656 ЛКМ &#DFB7BC» &fВ главное меню'
     slot: 40
     material: SPECTRAL_ARROW
     custom-model-data: 0

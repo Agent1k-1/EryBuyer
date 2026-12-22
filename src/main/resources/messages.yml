@@ -1,39 +1,47 @@
 message:
   category-level-up:
-    - '[message] &#E73F3F✦ &fКатегория &#FF6B6B%buyer_category_name% &fдостигла уровня &#FF6B6B%buyer_category_level%&f!'
-    - '[message] &#E73F3F✦ &fВаш множитель: &#FF6B6Bx%buyer_category_multiplier%&f.'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fКатегория &#FF8A80%buyer_category_name% &fдостигла уровня &#FF8A80%buyer_category_level%&f!'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fВаш множитель: &#FF8A80×%buyer_category_multiplier%&f.'
   error-no-item:
-    - '[message] &#E73F3F✦ &fУ вас недостаточно &#FF6B6B%item_name% &fдля продажи!'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fУ вас недостаточно &#FF8A80%item_name% &fдля продажи!'
   successfully-buyer:
-    - '[message] &#E73F3F✦ &fВы продали &#FF6B6B%item_name% &fза &#FF6B6B$%prince%&f.'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fВы продали &#FF8A80%item_name% &fза &#FF8A80$%prince%&f.'
   autobuyer-use:
-    - '[message] &#E73F3F✦ &fПродано &#FF6B6B%item_sell% &fшт. &8• &fБаланс: &#FF6B6B$%vault_eco_balance%'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fПродано &#FF8A80%item_sell% &fшт. &8• &fБаланс: &#FF8A80$%vault_eco_balance%'
   autobuyer-status:
-    - '[message] &#E73F3F✦ &fАвтоскупщик: %autobuyer_status%'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fАвтоскупщик: %autobuyer_status%'
   error-permission:
-    - '[message] &#E73F3F✦ &fУ вас &#FF6B6Bнедостаточно прав &fдля этого действия.'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fУ вас &#FF8A80недостаточно прав &fдля этого действия.'
+  less-than-64-items:
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fДо общего лимита осталось меньше &#FF8A8064 шт.&f.'
   limit-completed:
-    - '[message] &#E73F3F✦ &fОбщий лимит &#FF6B6Bэтого предмета &fисчерпан. Дождитесь обновления спроса.'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fОбщий лимит &#FF8A80этого предмета &fисчерпан. Дождитесь обновления спроса.'
   update-best-item:
-    - '[message] &#E73F3F✦ &fПредметы &#FF6B6Bповышенного спроса &fобновлены.'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fПредметы &#FF8A80повышенного спроса &fобновлены.'
   admin-buyer:
     - ''
-    - '[message] &#E73F3F✦ &fАдмин-команды &#FF6B6Bскупщика'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fАдмин-команды &#FF8A80скупщика'
     - ''
-    - '[message] &#E73F3F▸ &#FF6B6B/adbuyer reload &8— &fперезагрузить плагин'
-    - '[message] &#E73F3F▸ &#FF6B6B/adbuyer tokens give &7<ник> <количество> &8— &fвыдать жетоны'
+    - '[message] &#FF4656▸ &#FF8A80/adbuyer reload &8— &fперезагрузить плагин'
+    - '[message] &#FF4656▸ &#FF8A80/adbuyer tokens give &7<ник> <количество> &8— &fвыдать жетоны'
     - ''
   config-reload:
-    - '[message] &#E73F3F✦ &fНастройки скупщика &#FF6B6Bперезагружены&f.'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fНастройки скупщика &#FF8A80перезагружены&f.'
   token-give:
-    - '[message] &#E73F3F✦ &fВам начислено &#FF6B6B%buyer_token_amount% &fжетонов. Баланс: &#FF6B6B%buyer_tokens%&f.'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fВам начислено &#FF8A80%buyer_token_amount% &fжетонов. Баланс: &#FF8A80%buyer_tokens%&f.'
   no-tokens:
-    - '[message] &#E73F3F✦ &fУ вас недостаточно &#FF6B6Bжетонов &fдля покупки!'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fУ вас недостаточно &#FF8A80жетонов &fдля покупки!'
   booster-buy:
-    - '[message] &#E73F3F✦ &fВы купили бустер &#FF6B6B%buyer_booster_name%&f.'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fВы купили бустер &#FF8A80%buyer_booster_name%&f.'
   error-booster-buy:
-    - '[message] &#E73F3F✦ &fЭтот бустер &#FF6B6Bуже активен&f. Дождитесь окончания его действия.'
+    - '[message] &#FF4656◆ &#FF8A80Скупщик &#BE3043» &fЭтот бустер &#FF8A80уже активен&f. Дождитесь окончания его действия.'
+lore:
+  best-item-sold-out:
+    - ''
+    - '&#FF4656 ✘ &#FF8A80Предмет выкуплен'
+    - '&#BE3043 ▌ &fДождитесь обновления спроса.'
 placeholder:
+  no-booster: '&#FF8A80Нет бустера'
   enable-autobuyer: '&#FF8A80✔ &f[Включено]'
   disable-autobuyer: '&#B52B3D✘ &7[Выключено]'
   enable-item-autobuyer: '&#FF8A80✔ &f[Включено]'

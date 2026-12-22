@@ -46,6 +46,7 @@ public class ItemStackService {
 
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
+            entry = plugin.getPriceManager().preview(player, entry);
             if (dynamicName) meta.setDisplayName(Placeholders.applyCategory(entry.name, player, entry, 1, categoryId));
             if (dynamicLore) {
                 List<String> rendered = new ArrayList<>(meta.getLore());

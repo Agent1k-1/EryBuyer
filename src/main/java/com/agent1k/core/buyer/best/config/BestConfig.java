@@ -11,21 +11,13 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 public class BestConfig {
 
-    private static final String MENU_FILE = "menu/bestmenu.yml";
-    private static final String MENU_SETTINGS = "menu-settings";
-    private static final String[] POOL_SECTION_CANDIDATES = {
-            "item-settings.custom-items.available-materials",
-            "tem-settings.custom-items.available-materials"
-    };
-
-    private final EryBuyer plugin;
+    private final File file;
 
     private String menuTitle = "";
     private int menuSize = 54;
@@ -37,15 +29,19 @@ public class BestConfig {
     private final Map<String, BestPoolEntry> pool = new LinkedHashMap<>();
 
     public BestConfig(@NotNull EryBuyer plugin) {
-        this.plugin = plugin;
+        file = new File(plugin.getDataFolder(), "menu/bestmenu.yml");
     }
 
     public void load() {
         pool.clear();
+        menuTitle = "";
+        menuSize = 54;
+        templateName = "";
+        minFactor = 1.0;
+        maxFactor = 1.0;
         slots = new ArrayList<>();
         templateLore = new ArrayList<>();
 
-        File file = new File(plugin.getDataFolder(), MENU_FILE);
         if (!file.exists()) return;
 
         FileConfiguration cfg = YamlConfiguration.loadConfiguration(file);
@@ -57,56 +53,41 @@ public class BestConfig {
     }
 
     private void loadTemplate(@NotNull FileConfiguration cfg) {
-        if (!cfg.isConfigurationSection(MENU_SETTINGS)) return;
-
-        ConfigurationSection section = cfg.getConfigurationSection(MENU_SETTINGS);
+        ConfigurationSection section = cfg.getConfigurationSection("menu-settings");
         if (section == null) return;
 
         for (String key : section.getKeys(false)) {
-            String path = MENU_SETTINGS + "." + key;
-            if (!cfg.isList(path + ".slot")) continue;
+            ConfigurationSection template = section.getConfigurationSection(key);
+            if (template == null || !template.isList("slot")) continue;
 
-            templateName = cfg.getString(path + ".name");
-            templateLore = new ArrayList<>(cfg.getStringList(path + ".lore"));
-            minFactor = cfg.getDouble(path + ".min-custom-item-factor");
-            maxFactor = cfg.getDouble(path + ".max-custom-item-factor");
+            templateName = template.getString("name");
+            templateLore = template.getStringList("lore");
+            minFactor = template.getDouble("min-custom-item-factor");
+            maxFactor = template.getDouble("max-custom-item-factor");
 
-            List<Integer> slotList = new ArrayList<>();
-            for (Object obj : cfg.getList(path + ".slot", Collections.emptyList())) {
-                if (obj instanceof Number) slotList.add(((Number) obj).intValue());
+            for (Object slot : template.getList("slot")) {
+                if (slot instanceof Number) slots.add(((Number) slot).intValue());
             }
-            slots = slotList;
             return;
         }
     }
 
     private void loadPool(@NotNull FileConfiguration cfg) {
-        ConfigurationSection section = findPoolSection(cfg);
+        ConfigurationSection section = cfg.getConfigurationSection("item-settings.custom-items.available-materials");
         if (section == null) return;
 
         for (String key : section.getKeys(false)) {
-            String path = key;
-            String materialName = section.getString(path + ".material", key);
-            double defaultPrice = section.getDouble(path + ".default-price");
-            int limit = section.getInt(path + ".limit");
-            int pointsX1 = section.getInt(path + ".points-from-the-buyer-x1");
-            int tokensX1 = section.getInt(path + ".tokens-from-the-buyer-x1");
+            String materialName = section.getString(key + ".material", key);
+            double defaultPrice = section.getDouble(key + ".default-price");
+            int limit = section.getInt(key + ".limit");
+            int pointsX1 = section.getInt(key + ".points-from-the-buyer-x1");
+            int tokensX1 = section.getInt(key + ".tokens-from-the-buyer-x1");
 
             Material material = Material.matchMaterial(materialName);
             if (material == null) continue;
 
             pool.put(materialName, new BestPoolEntry(materialName, material, defaultPrice, limit, pointsX1, tokensX1));
         }
-    }
-
-    @Nullable
-    private ConfigurationSection findPoolSection(@NotNull FileConfiguration cfg) {
-        for (String candidate : POOL_SECTION_CANDIDATES) {
-            if (cfg.isConfigurationSection(candidate)) {
-                return cfg.getConfigurationSection(candidate);
-            }
-        }
-        return null;
     }
 
     @Nullable

@@ -1,7 +1,6 @@
-package com.agent1k.core.buyer.shop;
+package com.agent1k.core.buyer.shop.manager;
 
 import com.agent1k.core.EryBuyer;
-import com.agent1k.core.buyer.shop.manager.ShopManager;
 import com.agent1k.core.config.MessagesConfig;
 import com.agent1k.core.db.Database;
 import com.agent1k.core.buyer.shop.item.ShopItem;

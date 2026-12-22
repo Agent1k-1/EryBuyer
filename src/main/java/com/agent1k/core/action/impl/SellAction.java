@@ -50,33 +50,34 @@ public final class SellAction implements Action {
         int count = InventoryUtils.count(p, entry);
         int requested = amount == -1 ? count : amount;
         if (requested == 0 || count < requested) {
+            Entry offer = plugin.getPriceManager().preview(p, entry);
             List<String> lines = plugin.getMessagesConfig().getMessageNoItem().stream()
-                    .map(line -> Placeholders.apply(line, p, entry, requested))
+                    .map(line -> Placeholders.apply(line, p, offer, requested))
                     .collect(Collectors.toList());
             ActionType.dispatchAll(plugin, p, lines);
             playNoItemSound(plugin, p);
             return;
         }
-        processSale(plugin, p, entry, requested, entry.priceX1);
+        processSale(plugin, p, entry, requested);
     }
 
-    private void processSale(EryBuyer plugin, @NotNull Player p, @NotNull Entry entry, int requestedAmount, double unitPrice) {
+    private void processSale(EryBuyer plugin, @NotNull Player p, @NotNull Entry entry, int requestedAmount) {
         if (!plugin.getCategoryManager().preparePlayer(p.getUniqueId())) return;
         String categoryId = plugin.getCategoryManager().getResolver().forEntry(entry);
-        double multiplier = plugin.getCategoryManager().getMultiplier(p.getUniqueId(), categoryId);
+        Entry offer = plugin.getPriceManager().quote(p, entry, categoryId);
+        if (offer.priceX1 <= 0 || !Double.isFinite(offer.priceX1 * requestedAmount)) return;
         int actualAmount = InventoryUtils.remove(p, entry, requestedAmount);
 
         if (actualAmount == 0) {
             List<String> lines = plugin.getMessagesConfig().getMessageNoItem().stream()
-                    .map(line -> Placeholders.apply(line, p, entry, requestedAmount))
+                    .map(line -> Placeholders.apply(line, p, offer, requestedAmount))
                     .collect(Collectors.toList());
             ActionType.dispatchAll(plugin, p,lines);
             playNoItemSound(plugin, p);
             return;
         }
 
-        double basePrice = unitPrice * actualAmount;
-        double totalPrice = basePrice * multiplier;
+        double totalPrice = offer.priceX1 * actualAmount;
 
         Economy econ = plugin.getEconomyManager().getEconomy();
         if (econ != null) econ.depositPlayer(p, totalPrice);
@@ -92,7 +93,7 @@ public final class SellAction implements Action {
                 new PlayerSellEvent(p, entry.material, actualAmount, totalPrice, pointsEarned));
 
         List<String> lines = plugin.getMessagesConfig().getMessageSuccessfullyBuyer().stream()
-                .map(line -> Placeholders.apply(line, p, entry, actualAmount, totalPrice))
+                .map(line -> Placeholders.apply(line, p, offer, actualAmount, totalPrice))
                 .collect(Collectors.toList());
         ActionType.dispatchAll(plugin, p,lines);
         playExchangeSound(plugin, p);

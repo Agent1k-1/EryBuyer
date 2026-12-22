@@ -10,6 +10,7 @@ import com.agent1k.core.config.Configs;
 import com.agent1k.core.config.MessagesConfig;
 import com.agent1k.core.db.Database;
 import com.agent1k.core.gui.entry.Entry;
+import com.agent1k.core.utils.HexUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Server;
@@ -129,8 +130,15 @@ public class AutobuyerPlaceholderTest {
     @Test
     public void temporaryBoosterStatusIsAvailableThroughExpansion() {
         when(categories.getTotalPoints(player.getUniqueId())).thenReturn(123L);
+        when(messages.getPlaceholderNoBooster()).thenReturn("&#FF8A80Нет бустера");
         PlaceholderAPIHook expansion = new PlaceholderAPIHook(plugin);
-        assertTrue(expansion.onPlaceholderRequest(player, "booster_status").contains("Нет временного бустера"));
+        assertEquals(HexUtils.colorize("&#FF8A80Нет бустера"), expansion.onPlaceholderRequest(player, "booster_status"));
+        when(messages.getPlaceholderNoBooster()).thenReturn("&aНет бустера");
+        assertEquals("§aНет бустера", expansion.onPlaceholderRequest(player, "booster_status"));
+        ShopManager shop = mock(ShopManager.class);
+        when(plugin.getShopManager()).thenReturn(shop);
+        when(shop.getPurchasedBoosterName(player.getUniqueId())).thenReturn("&cБуст монет ×2");
+        assertEquals("§cБуст монет ×2", expansion.onPlaceholderRequest(player, "booster_status"));
         assertEquals("123", expansion.onPlaceholderRequest(player, "total_points"));
     }
 

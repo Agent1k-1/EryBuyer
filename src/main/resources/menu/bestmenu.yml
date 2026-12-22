@@ -1,63 +1,52 @@
-name: '&8Скупщик &7| &#C73924★ &#D45B27Повышенный спрос &#D9A929★'
+name: '&8Скупщик &#AE6470» &#BE203BПовышенный спрос'
 size: 45
+
 panels:
+  - material: RED_STAINED_GLASS
+    name: ''
+    slots: [0, 8, 36, 44]
   - material: RED_STAINED_GLASS_PANE
-    custom-model-data: 0
-    name: ' '
-    slots:
-      - 0
-      - 1
-      - 2
-      - 6
-      - 7
-      - 8
-      - 9
-      - 10
-      - 16
-      - 17
-      - 18
-      - 26
-      - 27
-      - 28
-      - 34
-      - 35
-      - 36
-      - 37
-      - 38
-      - 42
-      - 43
-      - 44
+    name: ''
+    slots: [1, 7, 9, 17, 18, 26, 27, 35, 37, 43]
+  - material: BLACK_STAINED_GLASS_PANE
+    name: ''
+    slots: [2, 6, 10, 16, 28, 34, 38, 42]
+
 menu-settings:
   1:
-    name: '&#E73F3F◀ &f&fОбратно'
-    lore: []
+    name: '&#FF4656◀ &fНазад'
+    lore:
+      - ''
+      - '&#FF4656 ЛКМ &#DFB7BC» &fВ главное меню'
     slot: 40
     material: SPECTRAL_ARROW
     custom-model-data: 0
     left_click_action:
       - '[sound] BLOCK_ENDER_CHEST_CLOSE'
       - '[openmenu] menu'
+
   2:
-    name: '&#E73F3F➥ &fОбновление спроса'
+    name: '&#FF4656✦ &fОбновление спроса'
+    lore:
+      - ''
+      - '&#BE3043 ▌ &fЧерез &#FF8A80%buyer_update_bestitem%'
     material: PAPER
     custom-model-data: 0
     slot: 4
-    lore:
-      - ''
-      - '&fОбновление через &#E73F3F%buyer_update_bestitem%'
+
   3:
-    name: '&#E73F3F✦ &fПовышенный спрос'
+    name: '&#FF4656★ &#FF8A80Повышенный спрос'
     lore:
       - ''
-      - '&#E73F3F▌ &fУмножение цены: &#E73F3Fx%custom-item-factor%'
-      - '&#E73F3F▌ &fТекущая цена (за 1 шт.): &#E73F3F%custom-item-price-x1% монет'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &fОбщий лимит продаж предмета: &#E73F3F%buyer_limit_now% &f/ &#E73F3F%buyer_limit_max%'
-      - '&#E73F3F▌ &fМожно продать ещё &#E73F3F%buyer_limit_remaining% &fраз'
+      - '&#BE3043 ╔ &fМножитель &#FF8A80×%custom-item-factor%'
+      - '&#BE3043 ╚ &fЗа 1 шт. &#FF8A80%custom-item-price-x1% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#BE3043 ╔ &fОбщий лимит &#FF8A80%buyer_limit_now% &#DFB7BC/ &#FF8A80%buyer_limit_max%'
+      - '&#BE3043 ╚ &fОсталось &#FF8A80%buyer_limit_remaining% &fшт.'
+      - ''
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
     min-custom-item-factor: 1.14
     max-custom-item-factor: 1.41
     left_click_action:
@@ -72,6 +61,7 @@ menu-settings:
       - 20
       - 22
       - 24
+
 item-settings:
   custom-items:
     available-materials:

@@ -1,72 +1,58 @@
-name: '&#7D2626Скупщик &#B58A8A| &#E73F3FЛут с мобов'
+name: '&8Скупщик &#AE6470» &#BE203BЛут с мобов'
 size: 45
+
 panels:
+  - material: RED_STAINED_GLASS
+    name: ''
+    slots: [0, 8, 36, 44]
   - material: RED_STAINED_GLASS_PANE
-    custom-model-data: 0
-    name: ' '
-    slots:
-      - 0
-      - 1
-      - 2
-      - 6
-      - 7
-      - 8
-      - 9
-      - 10
-      - 16
-      - 17
-      - 18
-      - 26
-      - 27
-      - 28
-      - 34
-      - 35
-      - 36
-      - 37
-      - 38
-      - 42
-      - 43
-      - 44
+    name: ''
+    slots: [1, 7, 9, 17, 18, 26, 27, 35, 37, 43]
+  - material: BLACK_STAINED_GLASS_PANE
+    name: ''
+    slots: [2, 6, 10, 16, 28, 34, 38, 42]
+
 menu-settings:
   category-progress:
-    name: '&#E73F3F✦ &fПрокачка предметов'
+    name: '&#FF4656✦ &fПрокачка категории'
+    lore:
+      - ''
+      - '&#BE3043 ╔ &fКатегория &#FF8A80%buyer_category_name%'
+      - '&#BE3043 ╠ &fУровень &#FF8A80%buyer_category_level% &#DFB7BC/ &#FF8A80%buyer_category_max_level%'
+      - '&#BE3043 ╚ &fМножитель &#FF8A80×%buyer_category_multiplier%'
+      - ''
+      - '&#BE3043 ╔ &fОчки &#FF8A80%buyer_category_points%'
+      - '&#BE3043 ╠ &fДо следующего уровня &#FF8A80%buyer_category_points_remaining% &fочк.'
+      - '&#BE3043 ╚ &fПрогресс &#FF8A80%buyer_category_progress%'
     material: EXPERIENCE_BOTTLE
     slot: 4
-    lore:
-      - ""
-      - '#E5212F⏵ #FFFFFFТекущая: #E5212F⏹ Категория #FFFFFF%buyer_category_name%'
-      - ""
-      - '#E5212F⏵ #FFFFFFУровень: &c%buyer_category_level%&7/&c%buyer_category_max_level%'
-      - '#E5212F⏵ #FFFFFFОчков категории: #FF5A5F%buyer_category_points%'
-      - ""
-      - '#E5212F⏵ #FFFFFFВаш текущий множитель: #FF5A5F%buyer_category_multiplier%'
-      - '#E5212F⏵ #FFFFFFОчков до следующего уровня: #FF5A5F%buyer_category_points_remaining%'
-      - '#E5212F⏵ #FFFFFFВаш прогресс: #FF5A5F%buyer_category_progress%'
+
   back:
-    name: '&#E73F3F◀ &f&fОбратно'
+    name: '&#FF4656◀ &fНазад'
+    lore:
+      - ''
+      - '&#FF4656 ЛКМ &#DFB7BC» &fВ главное меню'
     material: SPECTRAL_ARROW
     custom-model-data: 0
     slot: 40
-    lore: [ ]
     left_click_action:
       - '[sound] BLOCK_ENDER_CHEST_CLOSE'
       - '[openmenu] menu'
+
   gunpowder:
-    name: '&#E73F3F✦ &fПорох'
-    message-name: пороха
+    name: '&#FF4656◆ &fПорох'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: пороха
     material: GUNPOWDER
     custom-model-data: 0
     slot: 20
@@ -82,22 +68,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   blaze_rod:
-    name: '&#E73F3F✦ &fОгненный стержень'
-    message-name: огненных стержней
+    name: '&#FF4656◆ &fОгненный стержень'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: огненных стержней
     material: BLAZE_ROD
     custom-model-data: 0
     slot: 21
@@ -113,22 +98,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   bone:
-    name: '&#E73F3F✦ &fКости'
-    message-name: костей
+    name: '&#FF4656◆ &fКости'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: костей
     material: BONE
     custom-model-data: 0
     slot: 22
@@ -144,22 +128,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   string:
-    name: '&#E73F3F✦ &fНить'
-    message-name: нитей
+    name: '&#FF4656◆ &fНить'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: нитей
     material: STRING
     custom-model-data: 0
     slot: 23
@@ -175,22 +158,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   magma_cream:
-    name: '&#E73F3F✦ &fСгусток магмы'
-    message-name: сгустков магмы
+    name: '&#FF4656◆ &fСгусток магмы'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: сгустков магмы
     material: MAGMA_CREAM
     custom-model-data: 0
     slot: 24
@@ -206,22 +188,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   ender_pearl:
-    name: '&#E73F3F✦ &fЭндер Пёрл'
-    message-name: эндер-пёрлов
+    name: '&#FF4656◆ &fЖемчуг Эндера'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: эндер-пёрлов
     material: ENDER_PEARL
     custom-model-data: 0
     slot: 30
@@ -237,22 +218,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   glowstone_dust:
-    name: '&#E73F3F✦ &fСветопыль'
-    message-name: светопыли
+    name: '&#FF4656◆ &fСветопыль'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: светопыли
     material: GLOWSTONE_DUST
     custom-model-data: 0
     slot: 31
@@ -268,22 +248,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   fermented_spider_eye:
-    name: '&#E73F3F✦ &fМаринованный паучий глаз'
-    message-name: маринованных паучьих глаз
+    name: '&#FF4656◆ &fМаринованный паучий глаз'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: маринованных паучьих глаз
     material: FERMENTED_SPIDER_EYE
     custom-model-data: 0
     slot: 32

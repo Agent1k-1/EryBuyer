@@ -1,100 +1,104 @@
-name: '&#7D2626Скупщик &#B58A8A| &#E73F3FГлавное меню'
+name: '&8Скупщик &#AE6470» &#BE203BГлавное меню'
 size: 45
+
 panels:
+  - material: RED_STAINED_GLASS
+    name: ''
+    slots: [0, 8, 36, 44]
   - material: RED_STAINED_GLASS_PANE
-    name: ' '
-    slots:
-      - 0
-      - 1
-      - 2
-      - 6
-      - 7
-      - 8
-      - 9
-      - 10
-      - 16
-      - 17
-      - 18
-      - 26
-      - 27
-      - 28
-      - 34
-      - 35
-      - 36
-      - 37
-      - 38
-      - 42
-      - 43
-      - 44
+    name: ''
+    slots: [1, 7, 9, 17, 18, 26, 27, 35, 37, 43]
+  - material: BLACK_STAINED_GLASS_PANE
+    name: ''
+    slots: [2, 6, 10, 16, 28, 34, 38, 42]
+
 menu-settings:
   info:
-    name: '&#E73F3F➥ &fИнформация о вас'
+    name: '&#FF4656[✎] &fИнформация о вас'
     lore:
       - ''
-      - '&#E73F3F▌ &fМножитель прокачивается отдельно в каждой категории'
-      - '&#E73F3F▌ &fВсего очков категорий: &#E73F3F%buyer_total_points% очков ✣'
+      - '&#BE3043 ╔ &fВсего очков &#FF8A80%buyer_total_points%'
+      - '&#BE3043 ╚ &fЖетоны &#FF8A80%buyer_tokens%'
+      - ''
+      - '&#BE3043 ╔ &fБустер %buyer_booster_status%'
+      - '&#BE3043 ╚ &fОсталось &#FF8A80%buyer_booster_timer%'
     slot: 22
     material: BOOK
+
   autobuyer:
-    name: '&#E73F3F➥ &fАвтоскупщик'
-    lore: [ ]
+    name: '&#FF4656⚙ &fАвтоскупщик'
+    lore:
+      - ''
+      - '&#BE3043 ▌ &fСтатус %autobuyer_status%'
+      - ''
+      - '&#FF4656 ЛКМ &#DFB7BC» &fНастроить автопродажу'
     slot: 19
     material: MAGMA_CREAM
     left_click_action:
       - '[openmenu] autobuyer'
+
   Jewels:
-    name: '&fДрагоценности'
+    name: '&#FF4656◆ &fДрагоценности'
     lore:
       - ''
-      - '&#E73F3F➥ &fНажмите, чтобы открыть категорию'
-    slot: 14
+      - '&#FF4656 ЛКМ &#DFB7BC» &fОткрыть категорию'
+    slot: 13
     material: DIAMOND
     left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] mine'
+
   Farming:
-    name: '&fФермерство'
+    name: '&#FF4656◆ &fФермерство'
     lore:
       - ''
-      - '&#E73F3F➥ &fНажмите, чтобы открыть категорию'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fОткрыть категорию'
     slot: 21
     material: SUGAR_CANE
     left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] farma'
+
   mobs:
-    name: '&fЛут с мобов'
+    name: '&#FF4656◆ &fЛут с мобов'
     lore:
       - ''
-      - '&#E73F3F➥ &fНажмите, чтобы открыть категорию'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fОткрыть категорию'
     slot: 31
     material: GUNPOWDER
     left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] mob'
+
   best:
-    name: '&#C73924★ &#D45B27Повышенный спрос &#D9A929★'
-    lore: []
-    slot: 13
+    name: '&#FFDA55★ &#FFB870Повышенный спрос'
+    lore:
+      - ''
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПосмотреть товары'
+    slot: 4
     material: FIRE_CHARGE
     left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] bestmenu'
+
   shop:
-    name: '&#E73F3F◀ &fМагазин'
-    lore: []
+    name: '&#FF4656✣ &fМагазин'
+    lore:
+      - ''
+      - '&#FF4656 ЛКМ &#DFB7BC» &fОткрыть магазин'
     slot: 25
     material: EMERALD
     left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] shop'
+
   food:
-    name: '&fЕда'
-    material: PUMPKIN
-    slot: 23
+    name: '&#FF4656◆ &fЕда'
     lore:
       - ''
-      - '&#E73F3F➥ &fНажмите, чтобы открыть категорию'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fОткрыть категорию'
+    material: PUMPKIN
+    slot: 23
     left_click_action:
       - '[sound] ENTITY_EXPERIENCE_ORB_PICKUP'
       - '[openmenu] food'

@@ -99,11 +99,12 @@ public class AutoBuyerTask {
             if (count == 0) continue;
             if (!plugin.getCategoryManager().preparePlayer(player.getUniqueId())) return;
             String categoryId = plugin.getCategoryManager().getResolver().forEntry(entry);
-            double multiplier = plugin.getCategoryManager().getMultiplier(player.getUniqueId(), categoryId);
+            Entry offer = plugin.getPriceManager().quote(player, entry, categoryId);
+            if (offer.priceX1 <= 0 || !Double.isFinite(offer.priceX1 * count)) continue;
             int amount = InventoryUtils.remove(player, entry, count);
             if (amount == 0) continue;
 
-            sell(player, entry, amount, categoryId, multiplier);
+            sell(player, offer, amount, categoryId);
         }
     }
 
@@ -111,10 +112,8 @@ public class AutoBuyerTask {
         return entry != null && entry.material != null && entry.priceX1 > 0;
     }
 
-    private void sell(@NotNull Player player, @NotNull Entry entry, int amount, String categoryId, double multiplier) {
-
-        double basePrice = entry.priceX1 * amount;
-        double totalPrice = basePrice * multiplier;
+    private void sell(@NotNull Player player, @NotNull Entry entry, int amount, String categoryId) {
+        double totalPrice = entry.priceX1 * amount;
 
         Economy economy = plugin.getEconomyManager().getEconomy();
         if (economy != null) {

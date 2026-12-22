@@ -94,6 +94,11 @@ public class MessagesConfig {
     }
 
     @NotNull
+    public List<String> getBestItemSoldOutLore() {
+        return messages.getStringList("lore.best-item-sold-out");
+    }
+
+    @NotNull
     public List<String> getMessageUpdateBestItem() {
         return messages.getStringList("message.update-best-item");
     }
@@ -116,6 +121,11 @@ public class MessagesConfig {
     @NotNull
     public List<String> getMessageNoTokens() {
         return messages.getStringList("message.no-tokens");
+    }
+
+    @NotNull
+    public String getPlaceholderNoBooster() {
+        return messages.getString("placeholder.no-booster", "&#FF8A80Нет бустера");
     }
 
     @NotNull

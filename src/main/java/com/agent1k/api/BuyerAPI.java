@@ -5,6 +5,7 @@ import org.bukkit.Material;
 import java.util.concurrent.CompletableFuture;
 
 import com.agent1k.api.addon.Addon;
+import com.agent1k.api.price.PriceAPI;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -13,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public interface BuyerAPI {
+public interface BuyerAPI extends PriceAPI {
 
     int getBoosterLevel(@NotNull UUID uuid);
 

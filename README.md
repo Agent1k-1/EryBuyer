@@ -20,7 +20,9 @@ depend: [EryBuyer]
 softdepend: [EryBuyer]
 ```
 
-для maven
+Для API динамических цен нужен EryBuyer v4. Примеры JitPack ниже рассчитаны на публикацию тега `v4`. До публикации используйте локальный `EryBuyer-v4.jar` как зависимость только для компиляции.
+
+Для Maven
 
 ```xml
 <repository>
@@ -31,7 +33,7 @@ softdepend: [EryBuyer]
 <dependency>
 <groupId>com.github.Agent1k-1</groupId>
     <artifactId>EryBuyer</artifactId>
-    <version>v3</version>
+    <version>v4</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -44,7 +46,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.Agent1k-1:EryBuyer:v3'
+    compileOnly 'com.github.Agent1k-1:EryBuyer:v4'
 }
 ```
 
@@ -119,11 +121,44 @@ if (!api.isAutobuyerEnabled(player)) {
 
 `setAutobuyerItemEnabled` вызывайте в потоке игрока (на Bukkit — в основном потоке, на Folia — в потоке региона игрока). Завершение `loadAutobuyerSettings` может происходить в фоновом потоке; перед изменением настроек переключитесь в поток игрока.
 
+### Динамические цены в v4
+
+`BuyerAPI` расширяет `com.agent1k.api.price.PriceAPI`. Пример для плагина с зависимостью от EryBuyer
+
+```java
+import com.agent1k.api.EryBuyerAPI;
+import com.agent1k.api.price.PriceProvider;
+import org.bukkit.Material;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public final class DiamondPrices extends JavaPlugin {
+    private final PriceProvider prices = (player, material, price) ->
+            material == Material.DIAMOND ? price * 1.2 : price;
+
+    @Override
+    public void onEnable() {
+        EryBuyerAPI.getInstance().registerPriceProvider(prices);
+    }
+
+    @Override
+    public void onDisable() {
+        if (EryBuyerAPI.getInstanceOrNull() != null) {
+            EryBuyerAPI.getInstance().unregisterPriceProvider(prices);
+        }
+    }
+}
+```
+
+- `getBasePrice(material)` возвращает цену за штуку из обычного меню. `getSellPrice(player, material)` учитывает провайдеры и множитель категории. Оба метода возвращают 0 для материала вне обычной скупки.
+- Провайдеры вызываются по порядку регистрации. Первый получает цену из конфига, остальные получают результат предыдущего. Для повышенного спроса берётся собственная базовая цена из `bestmenu.yml`, затем к результату применяются множители категории и спроса.
+- Возвращайте положительную конечную цену за штуку. При некорректном значении или `RuntimeException` сохраняется предыдущая цена. Для отключения передайте тот же экземпляр провайдера.
+- Цена запрашивается при отрисовке меню и заново в момент продажи. Провайдер должен быстро читать текущую цену из памяти и поддерживать параллельные вызовы на Folia. Учитывайте объём продаж в `PlayerSellEvent`, чтобы просмотры меню не влияли на рынок.
+
 ### 4. События
 
 Оба события не отменяемые и вызываются в основном потоке.
 
-**`PlayerSellEvent`** — игрок продал предметы (вручную через меню или автопродажей).
+**`PlayerSellEvent`** — игрок продал предметы через меню, автоскупку или повышенный спрос.
 
 | Метод | Описание |
 |---|---|
@@ -245,7 +280,7 @@ Via JitPack:
 <dependency>
     <groupId>com.github.YOUR_ACCOUNT</groupId>
     <artifactId>EryBuyer</artifactId>
-    <version>RELEASE_TAG</version>
+    <version>v4</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -301,11 +336,24 @@ if (!api.isAutobuyerEnabled(player)) {
 
 Call `addPoints` and `toggleAutobuyer` from the main server thread.
 
+### Dynamic prices in v4
+
+Use the local v4 jar until the `v4` tag is available on JitPack. `BuyerAPI` extends `com.agent1k.api.price.PriceAPI`. Register a `PriceProvider` with `api.registerPriceProvider(provider)` and pass the same instance to `api.unregisterPriceProvider(provider)` on disable.
+
+```java
+PriceProvider provider = (player, material, price) ->
+        material == Material.DIAMOND ? price * 1.2 : price;
+```
+
+`getBasePrice(material)` reads the regular unit price. `getSellPrice(player, material)` includes providers and the category multiplier. Both return zero for materials outside regular menus. Providers run in registration order before multipliers. High-demand offers start from their own configured base price and retain the demand multiplier. Invalid results and runtime exceptions leave the previous price in place.
+
+Menus and sales query prices independently. Keep providers fast, thread-safe and free of side effects. Track actual sales through `PlayerSellEvent`.
+
 ### 4. Events
 
 Both events are not cancellable and are fired on the main thread.
 
-**`PlayerSellEvent`** — a player sold items (manually through the menu or via the autobuyer).
+**`PlayerSellEvent`** — a player sold items through the regular menu, the autobuyer or a high-demand offer.
 
 | Method | Description |
 |---|---|

@@ -1,39 +1,39 @@
-check-updates: true
+check-updates: true # проверка обновлений если не хотите получать сообщение о новой версии плагина то отключите
 sound:
-  sound_open_menu:
+  sound_open_menu: # звук при открытии меню скупщика
     sound: BLOCK_CHEST_OPEN
     pitch: 1.0
     volume: 1.0
     enabled: true
-  no-item-sound:
+  no-item-sound: # вук когда нет предмета у игрока
     sound: ENTITY_VILLAGER_NO
     pitch: 1.0
     volume: 1.0
     enabled: true
-  exchange-sound:
+  exchange-sound: # pвук успешной ручной продажи предметов через меню скупщика
     sound: BLOCK_NOTE_BLOCK_XYLOPHONE
     pitch: 1.0
     volume: 1.0
     enabled: true
-  autobuyer-sound:
+  autobuyer-sound: # звук успешной автоматической продажи автоскупщиком
     sound: BLOCK_NOTE_BLOCK_XYLOPHONE
     pitch: 1.0
     volume: 1.0
     enabled: true
-bossbar-settings:
+bossbar-settings: # настройка боссбара
   bossbar: true
-  text: '&fУ вас &aвключён &cавто-скупщик'
+  text: '&#FF4656✦ &fАвтоскупщик &#FF8A80активен &#FF4656✦'
   color: RED
-  autobuyer-time: 40
-buyer-settings:
+  autobuyer-time: 40 # интервал авто скупщика когда будет сдавать
+buyer-settings: # настройки самого скупщика
   enable-best-menu: true
   update-custom-items: 14400
   buyer-shop: true
   shop-register:
     - shop/shop.yml
-buyer-top:
+buyer-top: # обновление топа скупщика (интервал)
   update-interval: 30
-register-menu:
+register-menu: # тут происходит вся настройка меню скупщика, а точнее регистрация
   - menu/menu.yml
   - menu/mine.yml
   - menu/farma.yml
@@ -41,3 +41,6 @@ register-menu:
   - menu/bestmenu.yml
   - menu/autobuyer.yml
   - menu/food.yml
+
+# Если вам нужна настройка базы данных чтобы, поменять sqlite на mysql, то загляните в db.yml
+# Нашли ошибку? Пишите мне @MonsteXD - отвечаю не всегда если е заметил - дублируйте

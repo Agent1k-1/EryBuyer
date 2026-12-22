@@ -9,6 +9,7 @@ import com.agent1k.core.buyer.autobuyer.AutoBuyerManager;
 import com.agent1k.core.buyer.autobuyer.AutoBuyerSettingsManager;
 import com.agent1k.core.buyer.best.manager.BestManager;
 import com.agent1k.core.buyer.category.manager.CategoryManager;
+import com.agent1k.core.buyer.price.PriceManager;
 import com.agent1k.core.commands.AdbuyerCommand;
 import com.agent1k.core.commands.AutoBuyerCommand;
 import com.agent1k.core.commands.BuyerCommand;
@@ -60,6 +61,7 @@ public class EryBuyer extends JavaPlugin {
     private AutoBuyerSettingsManager autoBuyerSettings;
     private Bossbars bossbars;
     private CategoryManager categoryManager;
+    private final PriceManager priceManager = new PriceManager(this);
     private dbConfig dbConfig;
     private BestManager bestManager;
     private AddonManager addonManager;
@@ -151,6 +153,7 @@ public class EryBuyer extends JavaPlugin {
     @Override
     public void onDisable() {
         if (addonManager != null) addonManager.disable();
+        priceManager.clear();
         if (autoBuyerManager != null) autoBuyerManager.shutdown();
         if (bossbars != null) bossbars.shutdown();
         if (bestManager != null) bestManager.shutdown();
@@ -229,6 +232,10 @@ public class EryBuyer extends JavaPlugin {
     @NotNull
     public CategoryManager getCategoryManager() {
         return categoryManager;
+    }
+
+    public PriceManager getPriceManager() {
+        return priceManager;
     }
 
     @NotNull

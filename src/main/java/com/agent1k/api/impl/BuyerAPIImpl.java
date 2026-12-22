@@ -3,6 +3,7 @@ package com.agent1k.api.impl;
 import com.agent1k.core.EryBuyer;
 import com.agent1k.api.BuyerAPI;
 import com.agent1k.api.addon.Addon;
+import com.agent1k.api.price.PriceProvider;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -20,6 +21,26 @@ public class BuyerAPIImpl implements BuyerAPI {
 
     public BuyerAPIImpl(@NotNull EryBuyer plugin) {
         this.plugin = plugin;
+    }
+
+    @Override
+    public double getBasePrice(@NotNull Material material) {
+        return plugin.getPriceManager().getBasePrice(material);
+    }
+
+    @Override
+    public double getSellPrice(@NotNull Player player, @NotNull Material material) {
+        return plugin.getPriceManager().getSellPrice(player, material);
+    }
+
+    @Override
+    public void registerPriceProvider(@NotNull PriceProvider provider) {
+        plugin.getPriceManager().registerPriceProvider(provider);
+    }
+
+    @Override
+    public void unregisterPriceProvider(@NotNull PriceProvider provider) {
+        plugin.getPriceManager().unregisterPriceProvider(provider);
     }
 
     @Override

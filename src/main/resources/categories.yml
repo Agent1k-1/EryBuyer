@@ -3,7 +3,6 @@ categories:
     name: 'Драгоценности'
     menus:
       - mine
-    materials: []
     levels:
       0:
         points: 0
@@ -27,7 +26,6 @@ categories:
     name: 'Фермерство'
     menus:
       - farma
-    materials: []
     levels:
       0:
         points: 0
@@ -51,7 +49,6 @@ categories:
     name: 'Лут с мобов'
     menus:
       - mob
-    materials: []
     levels:
       0:
         points: 0
@@ -75,7 +72,6 @@ categories:
     name: 'Еда'
     menus:
       - food
-    materials: []
     levels:
       0:
         points: 0

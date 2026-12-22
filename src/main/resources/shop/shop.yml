@@ -1,52 +1,42 @@
-name: '&#7D2626Скупщик &#B58A8A| &#E73F3FМагазин'
+name: '&8Скупщик &#AE6470» &#BE203BМагазин'
 size: 45
+
 panels:
+  - material: RED_STAINED_GLASS
+    name: ' '
+    slots: [0, 8, 36, 44]
   - material: RED_STAINED_GLASS_PANE
     name: ' '
-    slots:
-      - 0
-      - 1
-      - 2
-      - 6
-      - 7
-      - 8
-      - 9
-      - 10
-      - 16
-      - 17
-      - 18
-      - 26
-      - 27
-      - 28
-      - 34
-      - 35
-      - 36
-      - 37
-      - 38
-      - 42
-      - 43
-      - 44
+    slots: [1, 7, 9, 17, 18, 26, 27, 35, 37, 43]
+  - material: BLACK_STAINED_GLASS_PANE
+    name: ' '
+    slots: [2, 6, 10, 16, 28, 34, 38, 42]
+
 menu-settings:
   temp-money-x2:
     slot: 22
     material: DIAMOND
-    name: '&#E73F3F☄ &fБуст монет ×2'
+    name: '&#FF4656★ &fБуст монет &#FF8A80×2'
     lore:
       - ''
-      - '&#E73F3F▪ &fЦена: &#E73F3F100 жетонов ✣'
-      - '&#E73F3F▪ &fМножитель монет: &#E73F3F×2'
-      - '&#E73F3F▪ &fДлительность: &#E73F3F30 минут'
+      - '&#BE3043 ╔ &fМножитель &#FF8A80×2'
+      - '&#BE3043 ╠ &fДлительность &#FF8A8030 минут'
+      - '&#BE3043 ╚ &fЦена &#FF8A80100 жетонов'
       - ''
-      - '&#E73F3F➥ &fНажмите, чтобы купить'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fКупить бустер'
     price: 100
     type: TEMP_MONEY_BOOST
     value: 2.0
     duration-minutes: 30
     left_click_action:
       - '[buy] temp-money-x2'
+
   back:
     slot: 40
     material: SPECTRAL_ARROW
-    name: '&#E73F3F◀ &fОбратно'
+    name: '&#FF4656◀ &fНазад'
+    lore:
+      - ''
+      - '&#FF4656 ЛКМ &#DFB7BC» &fВ главное меню'
     left_click_action:
       - '[openmenu] menu'

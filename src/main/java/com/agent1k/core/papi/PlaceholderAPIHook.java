@@ -55,7 +55,7 @@ public final class PlaceholderAPIHook extends PlaceholderExpansion {
         if (player == null) return null;
         Context context = CONTEXT.get();
         if (params.startsWith("category_")) return category(player, params.substring(9), context);
-        if (params.startsWith("best_")) return best(params.substring(5));
+        if (params.startsWith("best_")) return best(player, params.substring(5), context);
         if (params.startsWith("points_player_")) {
             try {
                 return top(Integer.parseInt(params.substring(14)));
@@ -138,7 +138,7 @@ public final class PlaceholderAPIHook extends PlaceholderExpansion {
 
     public static String boosterStatus(EryBuyer plugin, Player player) {
         String name = plugin.getShopManager() == null ? null : plugin.getShopManager().getPurchasedBoosterName(player.getUniqueId());
-        return HexUtils.colorize(name == null ? "&7Нет временного бустера" : name);
+        return HexUtils.colorize(name == null ? plugin.getMessagesConfig().getPlaceholderNoBooster() : name);
     }
 
     public static String boosterTimer(EryBuyer plugin, UUID uuid) {
@@ -156,7 +156,7 @@ public final class PlaceholderAPIHook extends PlaceholderExpansion {
         }
     }
 
-    private String best(String key) {
+    private String best(Player player, String key, Context context) {
         int separator = key.lastIndexOf('_');
         if (separator < 1 || plugin.getBestManager() == null) return null;
         int slot;
@@ -167,7 +167,12 @@ public final class PlaceholderAPIHook extends PlaceholderExpansion {
         }
         BestItem item = plugin.getBestManager().getActiveBySlot(slot);
         if (item == null) return "0";
-        switch (key.substring(0, separator)) {
+        String field = key.substring(0, separator);
+        if (field.startsWith("custom_price") || field.startsWith("default_price")) {
+            item = context != null && context.item() != null && context.item().getSlot() == slot
+                    ? context.item() : plugin.getPriceManager().preview(player, item);
+        }
+        switch (field) {
             case "custom_price_x1": return Placeholders.formatDouble(item.getCustomPrice());
             case "custom_price_x64": return Placeholders.formatDouble(item.getCustomPrice64());
             case "default_price": return Placeholders.formatDouble(item.getDefaultPrice());

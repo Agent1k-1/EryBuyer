@@ -1,72 +1,58 @@
-name: '&#7D2626Скупщик &#B58A8A| &#E73F3FФермерство'
+name: '&8Скупщик &#AE6470» &#BE203BФермерство'
 size: 45
+
 panels:
+  - material: RED_STAINED_GLASS
+    name: ''
+    slots: [0, 8, 36, 44]
   - material: RED_STAINED_GLASS_PANE
-    custom-model-data: 0
-    name: ' '
-    slots:
-      - 0
-      - 1
-      - 2
-      - 6
-      - 7
-      - 8
-      - 9
-      - 10
-      - 16
-      - 17
-      - 18
-      - 26
-      - 27
-      - 28
-      - 34
-      - 35
-      - 36
-      - 37
-      - 38
-      - 42
-      - 43
-      - 44
+    name: ''
+    slots: [1, 7, 9, 17, 18, 26, 27, 35, 37, 43]
+  - material: BLACK_STAINED_GLASS_PANE
+    name: ''
+    slots: [2, 6, 10, 16, 28, 34, 38, 42]
+
 menu-settings:
   category-progress:
-    name: '&#E73F3F✦ &fПрокачка предметов'
+    name: '&#FF4656✦ &fПрокачка категории'
+    lore:
+      - ''
+      - '&#BE3043 ╔ &fКатегория &#FF8A80%buyer_category_name%'
+      - '&#BE3043 ╠ &fУровень &#FF8A80%buyer_category_level% &#DFB7BC/ &#FF8A80%buyer_category_max_level%'
+      - '&#BE3043 ╚ &fМножитель &#FF8A80×%buyer_category_multiplier%'
+      - ''
+      - '&#BE3043 ╔ &fОчки &#FF8A80%buyer_category_points%'
+      - '&#BE3043 ╠ &fДо следующего уровня &#FF8A80%buyer_category_points_remaining% &fочк.'
+      - '&#BE3043 ╚ &fПрогресс &#FF8A80%buyer_category_progress%'
     material: EXPERIENCE_BOTTLE
     slot: 4
-    lore:
-      - ""
-      - '#E5212F⏵ #FFFFFFТекущая: #E5212F⏹ Категория #FFFFFF%buyer_category_name%'
-      - ""
-      - '#E5212F⏵ #FFFFFFУровень: &c%buyer_category_level%&7/&c%buyer_category_max_level%'
-      - '#E5212F⏵ #FFFFFFОчков категории: #FF5A5F%buyer_category_points%'
-      - ""
-      - '#E5212F⏵ #FFFFFFВаш текущий множитель: #FF5A5F%buyer_category_multiplier%'
-      - '#E5212F⏵ #FFFFFFОчков до следующего уровня: #FF5A5F%buyer_category_points_remaining%'
-      - '#E5212F⏵ #FFFFFFВаш прогресс: #FF5A5F%buyer_category_progress%'
+
   back:
-    name: '&#E73F3F◀ &f&fОбратно'
+    name: '&#FF4656◀ &fНазад'
+    lore:
+      - ''
+      - '&#FF4656 ЛКМ &#DFB7BC» &fВ главное меню'
     material: SPECTRAL_ARROW
     custom-model-data: 0
     slot: 40
-    lore: [ ]
     left_click_action:
       - '[sound] BLOCK_ENDER_CHEST_CLOSE'
       - '[openmenu] menu'
+
   sugar_cane:
-    name: '&#E73F3F✦ &fСахарный тростник'
-    message-name: сахарного тростника
+    name: '&#FF4656◆ &fСахарный тростник'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: сахарного тростника
     material: SUGAR_CANE
     custom-model-data: 0
     slot: 20
@@ -82,22 +68,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   carrot:
-    name: '&#E73F3F✦ &fМорковь'
-    message-name: моркови
+    name: '&#FF4656◆ &fМорковь'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: моркови
     material: CARROT
     custom-model-data: 0
     slot: 21
@@ -113,22 +98,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   nether_wart:
-    name: '&#E73F3F✦ &fНезерский нарост'
-    message-name: незерских наростов
+    name: '&#FF4656◆ &fНезерский нарост'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: незерских наростов
     material: NETHER_WART
     custom-model-data: 0
     slot: 22
@@ -144,22 +128,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   cactus:
-    name: '&#E73F3F✦ &fКактус'
-    message-name: кактусов
+    name: '&#FF4656◆ &fКактус'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: кактусов
     material: CACTUS
     custom-model-data: 0
     slot: 23
@@ -175,22 +158,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   bamboo:
-    name: '&#E73F3F✦ &fБамбук'
-    message-name: бамбука
+    name: '&#FF4656◆ &fБамбук'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: бамбука
     material: BAMBOO
     custom-model-data: 0
     slot: 24
@@ -206,22 +188,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   chorus_fruit:
-    name: '&#E73F3F✦ &fПлод хоруса'
-    message-name: плодов хоруса
+    name: '&#FF4656◆ &fПлод хоруса'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: плодов хоруса
     material: CHORUS_FRUIT
     custom-model-data: 0
     slot: 30
@@ -237,22 +218,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   kelp:
-    name: '&#E73F3F✦ &fЛаминария'
-    message-name: ламинарии
+    name: '&#FF4656◆ &fЛаминария'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: ламинарии
     material: KELP
     custom-model-data: 0
     slot: 31
@@ -268,22 +248,21 @@ menu-settings:
       - '[sell] all'
     shift_right_click_action:
       - '[sell] all'
+
   wheat:
-    name: '&#E73F3F✦ &fПшеница'
-    message-name: пшеницы
+    name: '&#FF4656◆ &fПшеница'
     lore:
       - ''
-      - '&#E73F3F▌ &fЦены за продажу по количеству:'
-      - '&#E73F3F▌'
-      - '&#E73F3F▌ &f– 1 шт. » &#E73F3F%prince-x1% монет'
-      - '&#E73F3F▌ &f– 64 шт. » &#E73F3F%prince-x64% монет'
+      - '&#BE3043 ╔ &fЗа 1 шт. &#FF8A80%prince-x1% &fмонет'
+      - '&#BE3043 ╚ &fЗа 64 шт. &#FF8A80%prince-x64% &fмонет'
       - ''
-      - '&#E73F3F▪ &fПродать &#E73F3F1 штуку &7(ЛКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3F64 штуки &7(ПКМ)'
-      - '&#E73F3F▪ &fПродать &#E73F3Fвсё &7(SHIFT + ПКМ)'
+      - '&#FF4656 ЛКМ &#DFB7BC» &fПродать 1 шт.'
+      - '&#FF4656 ПКМ &#DFB7BC» &fПродать 64 шт.'
+      - '&#FF4656 Shift + клик &#DFB7BC» &fПродать всё'
       - ''
-      - '&#E73F3F▪ &fСтатус авто продажи: %autobuyer_item_status%'
-      - '&#E73F3F➥ &fПереключить авто продажу &7(Q)'
+      - '&#BE3043 ▌ &fАвтопродажа %autobuyer_item_status%'
+      - '&#FF4656 Q &#DFB7BC» &fПереключить автопродажу'
+    message-name: пшеницы
     material: WHEAT
     custom-model-data: 0
     slot: 32
